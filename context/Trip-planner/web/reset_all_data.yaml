@@ -1,0 +1,39 @@
+sourceUrl: http://localhost:8000/
+screenTitle: Reset All Data
+screenTitleSource: dialog
+extractionMode: autoCrawler
+crawlEngine: ruleBased
+screenIndex: 2
+discoveredVia:
+  fromScreen: My Trips
+  action: click
+  element:
+    role: button
+    name: Reset Data
+  decidedBy: rules
+extractionScope: modal
+extractedAt: '2026-12-03T11:59:20.020412+00:00'
+rootSelector: '#confirm-modal'
+a11yTree:
+  tag: div
+  id: confirm-modal
+  children:
+  - tag: div
+    children:
+    - tag: h3
+      role: heading
+      name: Reset All Data
+    - tag: p
+      name: This will delete all trips and restore the default sample data. Are you
+        sure?
+    - tag: div
+      children:
+      - tag: button
+        id: modal-cancel
+        role: button
+        name: Cancel
+      - tag: button
+        id: modal-confirm
+        role: button
+        name: Reset Data
+duplicateCountSummary: {}

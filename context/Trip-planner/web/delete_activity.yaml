@@ -1,0 +1,38 @@
+sourceUrl: http://localhost:8000/
+pageTitle: Trip Planner - MVP v1
+screenTitle: Delete Activity
+screenTitleSource: dialog
+extractionMode: liveSession
+extractionScope: modal
+extractedAt: '2026-12-03T12:05:07.419227+00:00'
+rootSelector: '#confirm-modal'
+a11yTree:
+  tag: div
+  id: confirm-modal
+  children:
+  - tag: div
+    children:
+    - tag: h3
+      role: heading
+      name: Delete Activity
+    - tag: p
+      name: Are you sure you want to delete this activity? This cannot be undone.
+    - tag: div
+      children:
+      - tag: button
+        id: modal-cancel
+        role: button
+        name: Cancel
+      - tag: button
+        id: modal-confirm
+        role: button
+        name: Delete
+duplicateCountSummary: {}
+successNotification:
+  role: div
+  name: "\u2713"
+  children:
+  - role: span
+    name: "\u2713"
+  - role: span
+    name: Activity deleted successfully

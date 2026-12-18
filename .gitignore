@@ -1,0 +1,18 @@
+# virtual environment
+venv/
+.venv/
+
+# python caches
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# test output
+reports/
+
+# local tool folders
+.claude/
+.playwright-mcp/
+
+# secrets
+.env

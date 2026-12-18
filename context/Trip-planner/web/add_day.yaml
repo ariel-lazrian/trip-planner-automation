@@ -1,0 +1,70 @@
+sourceUrl: http://localhost:8000/
+screenTitle: Add Day
+screenTitleSource: dialog
+extractionMode: autoCrawler
+crawlEngine: ruleBased
+screenIndex: 6
+discoveredVia:
+  fromScreen: Vietnam Adventure
+  action: click
+  element:
+    role: button
+    name: Add Day
+  decidedBy: rules
+extractionScope: modal
+extractedAt: '2026-12-03T11:59:39.183208+00:00'
+rootSelector: '#form-modal'
+a11yTree:
+  tag: div
+  id: form-modal
+  children:
+  - tag: div
+    children:
+    - tag: div
+      children:
+      - tag: h3
+        role: heading
+        name: Add Day
+      - tag: button
+        id: modal-close
+        role: button
+    - tag: form
+      id: modal-form
+      role: form
+      children:
+      - tag: div
+        children:
+        - tag: label
+          name: Date
+          children:
+          - tag: span
+            name: '*'
+        - tag: input
+          id: modal-field-date
+          role: textbox
+      - tag: div
+        children:
+        - tag: label
+          name: Title (optional)
+        - tag: input
+          id: modal-field-title
+          role: textbox
+          name: e.g. Arrival in Paris
+    - tag: div
+      children:
+      - tag: button
+        id: modal-cancel
+        role: button
+        name: Cancel
+      - tag: button
+        role: button
+        name: Add Day
+duplicateCountSummary: {}
+successNotification:
+  role: div
+  name: "\u2713"
+  children:
+  - role: span
+    name: "\u2713"
+  - role: span
+    name: Day added successfully

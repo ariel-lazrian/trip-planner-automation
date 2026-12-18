@@ -1,0 +1,306 @@
+sourceUrl: http://localhost:8000/
+screenTitle: Create New Trip
+screenTitleSource: heading
+extractionMode: autoCrawler
+crawlEngine: ruleBased
+screenIndex: 3
+discoveredVia:
+  fromScreen: My Trips
+  action: click
+  element:
+    role: button
+    name: Create Trip
+  decidedBy: rules
+extractionScope: page
+extractedAt: '2026-12-03T11:59:21.633888+00:00'
+rootSelector: body
+a11yTree:
+  tag: body
+  children:
+  - tag: header
+    role: banner
+    children:
+    - tag: div
+      children:
+      - tag: div
+        id: brand-link
+        testId: brand-link
+        children:
+        - tag: h1
+          role: heading
+          name: Trip Planner
+        - tag: span
+          name: v1
+      - tag: button
+        id: btn-reset-data
+        role: button
+        name: Reset Data
+        testId: btn-reset-data
+  - tag: main
+    id: app-main
+    role: main
+    children:
+    - tag: div
+      id: view-trips-list
+      hidden: true
+      children:
+      - tag: div
+        hidden: true
+        children:
+        - tag: div
+          hidden: true
+          children:
+          - tag: h2
+            role: heading
+            name: My Trips
+            hidden: true
+          - tag: p
+            id: trips-subtitle
+            name: 3 trips planned
+            hidden: true
+        - tag: button
+          id: btn-create-trip
+          role: button
+          name: Create Trip
+          hidden: true
+          testId: create-trip-btn
+          duplicateCount: 2
+      - tag: div
+        id: trips-grid
+        hidden: true
+        children:
+        - tag: div
+          hidden: true
+          testId: trip-card
+          children:
+          - tag: div
+            name: Vietnam
+            hidden: true
+          - tag: div
+            hidden: true
+            children:
+            - tag: h3
+              role: heading
+              name: Vietnam Adventure
+              hidden: true
+              testId: trip-name
+            - tag: span
+              name: Oct 1, 2026 — Oct 10, 2026
+              hidden: true
+            - tag: div
+              hidden: true
+              children:
+              - tag: span
+                name: 10 days
+                hidden: true
+              - tag: span
+                name: 52 activities
+                hidden: true
+            - tag: div
+              hidden: true
+              children:
+              - tag: button
+                role: button
+                name: View Details
+                hidden: true
+                testId: view-trip-btn
+                duplicateCount: 3
+              - tag: button
+                role: button
+                name: Edit
+                hidden: true
+                testId: edit-trip-btn
+                duplicateCount: 3
+              - tag: button
+                role: button
+                name: Delete
+                hidden: true
+                testId: delete-trip-btn
+                duplicateCount: 3
+        - tag: div
+          hidden: true
+          testId: trip-card
+          children:
+          - tag: div
+            name: Japan
+            hidden: true
+          - tag: div
+            hidden: true
+            children:
+            - tag: h3
+              role: heading
+              name: Tokyo Discovery
+              hidden: true
+              testId: trip-name
+            - tag: span
+              name: Nov 15, 2026 — Nov 22, 2026
+              hidden: true
+            - tag: div
+              hidden: true
+              children:
+              - tag: span
+                name: 8 days
+                hidden: true
+              - tag: span
+                name: 49 activities
+                hidden: true
+            - tag: div
+              hidden: true
+              children:
+              - tag: button
+                role: button
+                name: View Details
+                hidden: true
+                testId: view-trip-btn
+                duplicateCount: 3
+              - tag: button
+                role: button
+                name: Edit
+                hidden: true
+                testId: edit-trip-btn
+                duplicateCount: 3
+              - tag: button
+                role: button
+                name: Delete
+                hidden: true
+                testId: delete-trip-btn
+                duplicateCount: 3
+        - tag: div
+          hidden: true
+          testId: trip-card
+          children:
+          - tag: div
+            name: Europe (France → Italy → Switzerland → Germany → Netherlands → Belgium)
+            hidden: true
+          - tag: div
+            hidden: true
+            children:
+            - tag: h3
+              role: heading
+              name: European Backpacking
+              hidden: true
+              testId: trip-name
+            - tag: span
+              name: May 1, 2027 — May 14, 2027
+              hidden: true
+            - tag: div
+              hidden: true
+              children:
+              - tag: span
+                name: 14 days
+                hidden: true
+              - tag: span
+                name: 85 activities
+                hidden: true
+            - tag: div
+              hidden: true
+              children:
+              - tag: button
+                role: button
+                name: View Details
+                hidden: true
+                testId: view-trip-btn
+                duplicateCount: 3
+              - tag: button
+                role: button
+                name: Edit
+                hidden: true
+                testId: edit-trip-btn
+                duplicateCount: 3
+              - tag: button
+                role: button
+                name: Delete
+                hidden: true
+                testId: delete-trip-btn
+                duplicateCount: 3
+    - tag: div
+      id: view-trip-form
+      children:
+      - tag: button
+        id: btn-back-to-list
+        role: button
+        name: Back to Trips
+      - tag: div
+        children:
+        - tag: h2
+          role: heading
+          name: Create New Trip
+        - tag: form
+          id: trip-form
+          role: form
+          testId: create-trip-form
+          children:
+          - tag: div
+            children:
+            - tag: div
+              children:
+              - tag: label
+                name: Trip Name
+                children:
+                - tag: span
+                  name: '*'
+              - tag: input
+                id: field-name
+                role: textbox
+                name: e.g. Summer Europe Tour
+                testId: trip-name-input
+            - tag: div
+              children:
+              - tag: label
+                name: Destination
+                children:
+                - tag: span
+                  name: '*'
+              - tag: input
+                id: field-destination
+                role: textbox
+                name: e.g. France, Italy, Spain
+                testId: trip-destination-input
+            - tag: div
+              children:
+              - tag: div
+                children:
+                - tag: label
+                  name: Start Date
+                  children:
+                  - tag: span
+                    name: '*'
+                - tag: input
+                  id: field-start-date
+                  role: textbox
+                  testId: trip-start-date-input
+              - tag: div
+                children:
+                - tag: label
+                  name: End Date
+                  children:
+                  - tag: span
+                    name: '*'
+                - tag: input
+                  id: field-end-date
+                  role: textbox
+                  testId: trip-end-date-input
+          - tag: div
+            children:
+            - tag: button
+              id: btn-cancel-form
+              role: button
+              name: Cancel
+            - tag: button
+              role: button
+              name: Create Trip
+              testId: trip-submit-btn
+              duplicateCount: 2
+duplicateCountSummary:
+  button:Create Trip: 2
+  button:View Details: 3
+  button:Edit: 3
+  button:Delete: 3
+successNotification:
+  role: div
+  name: "\u2713"
+  children:
+  - role: span
+    name: "\u2713"
+  - role: span
+    name: Trip created successfully

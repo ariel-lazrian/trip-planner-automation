@@ -1,0 +1,168 @@
+sourceUrl: http://localhost:8000/
+screenTitle: My Trips
+screenTitleSource: heading
+extractionMode: autoCrawler
+crawlEngine: ruleBased
+screenIndex: 1
+extractionScope: page
+extractedAt: '2026-12-03T11:59:19.369807+00:00'
+rootSelector: body
+a11yTree:
+  tag: body
+  children:
+  - tag: header
+    role: banner
+    children:
+    - tag: div
+      children:
+      - tag: div
+        id: brand-link
+        testId: brand-link
+        children:
+        - tag: h1
+          role: heading
+          name: Trip Planner
+        - tag: span
+          name: v1
+      - tag: button
+        id: btn-reset-data
+        role: button
+        name: Reset Data
+        testId: btn-reset-data
+  - tag: main
+    id: app-main
+    role: main
+    children:
+    - tag: div
+      id: view-trips-list
+      children:
+      - tag: div
+        children:
+        - tag: div
+          children:
+          - tag: h2
+            role: heading
+            name: My Trips
+          - tag: p
+            id: trips-subtitle
+            name: 3 trips planned
+        - tag: button
+          id: btn-create-trip
+          role: button
+          name: Create Trip
+          testId: create-trip-btn
+      - tag: div
+        id: trips-grid
+        children:
+        - tag: div
+          testId: trip-card
+          children:
+          - tag: div
+            name: Vietnam
+          - tag: div
+            children:
+            - tag: h3
+              role: heading
+              name: Vietnam Adventure
+              testId: trip-name
+            - tag: span
+              name: Oct 1, 2026 — Oct 10, 2026
+            - tag: div
+              children:
+              - tag: span
+                name: 10 days
+              - tag: span
+                name: 52 activities
+            - tag: div
+              children:
+              - tag: button
+                role: button
+                name: View Details
+                testId: view-trip-btn
+                duplicateCount: 3
+              - tag: button
+                role: button
+                name: Edit
+                testId: edit-trip-btn
+                duplicateCount: 3
+              - tag: button
+                role: button
+                name: Delete
+                testId: delete-trip-btn
+                duplicateCount: 3
+        - tag: div
+          testId: trip-card
+          children:
+          - tag: div
+            name: Japan
+          - tag: div
+            children:
+            - tag: h3
+              role: heading
+              name: Tokyo Discovery
+              testId: trip-name
+            - tag: span
+              name: Nov 15, 2026 — Nov 22, 2026
+            - tag: div
+              children:
+              - tag: span
+                name: 8 days
+              - tag: span
+                name: 49 activities
+            - tag: div
+              children:
+              - tag: button
+                role: button
+                name: View Details
+                testId: view-trip-btn
+                duplicateCount: 3
+              - tag: button
+                role: button
+                name: Edit
+                testId: edit-trip-btn
+                duplicateCount: 3
+              - tag: button
+                role: button
+                name: Delete
+                testId: delete-trip-btn
+                duplicateCount: 3
+        - tag: div
+          testId: trip-card
+          children:
+          - tag: div
+            name: Europe (France → Italy → Switzerland → Germany → Netherlands → Belgium)
+          - tag: div
+            children:
+            - tag: h3
+              role: heading
+              name: European Backpacking
+              testId: trip-name
+            - tag: span
+              name: May 1, 2027 — May 14, 2027
+            - tag: div
+              children:
+              - tag: span
+                name: 14 days
+              - tag: span
+                name: 85 activities
+            - tag: div
+              children:
+              - tag: button
+                role: button
+                name: View Details
+                testId: view-trip-btn
+                duplicateCount: 3
+              - tag: button
+                role: button
+                name: Edit
+                testId: edit-trip-btn
+                duplicateCount: 3
+              - tag: button
+                role: button
+                name: Delete
+                testId: delete-trip-btn
+                duplicateCount: 3
+duplicateCountSummary:
+  button:View Details: 3
+  button:Edit: 3
+  button:Delete: 3

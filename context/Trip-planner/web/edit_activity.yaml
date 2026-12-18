@@ -1,0 +1,79 @@
+sourceUrl: http://localhost:8000/
+screenTitle: Edit Activity
+screenTitleSource: dialog
+extractionMode: autoCrawler
+crawlEngine: ruleBased
+screenIndex: 8
+discoveredVia:
+  fromScreen: Vietnam Adventure
+  action: click
+  element:
+    role: button
+    name: Edit activity
+  decidedBy: rules
+extractionScope: modal
+extractedAt: '2026-12-03T11:59:42.400771+00:00'
+rootSelector: '#form-modal'
+a11yTree:
+  tag: div
+  id: form-modal
+  children:
+  - tag: div
+    children:
+    - tag: div
+      children:
+      - tag: h3
+        role: heading
+        name: Edit Activity
+      - tag: button
+        id: modal-close
+        role: button
+    - tag: form
+      id: modal-form
+      role: form
+      children:
+      - tag: div
+        children:
+        - tag: label
+          name: Activity Name
+          children:
+          - tag: span
+            name: '*'
+        - tag: input
+          id: modal-field-name
+          role: textbox
+          name: e.g. Visit Eiffel Tower
+      - tag: div
+        children:
+        - tag: label
+          name: Location (optional)
+        - tag: input
+          id: modal-field-location
+          role: textbox
+          name: e.g. Champ de Mars, Paris
+      - tag: div
+        children:
+        - tag: label
+          name: Description (optional)
+        - tag: textarea
+          id: modal-field-description
+          role: textbox
+          name: Add any notes or details about this activity...
+    - tag: div
+      children:
+      - tag: button
+        id: modal-cancel
+        role: button
+        name: Cancel
+      - tag: button
+        role: button
+        name: Save Changes
+duplicateCountSummary: {}
+successNotification:
+  role: div
+  name: "\u2713"
+  children:
+  - role: span
+    name: "\u2713"
+  - role: span
+    name: Activity updated successfully

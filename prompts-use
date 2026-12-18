@@ -1,0 +1,95 @@
+Delete all existing tests and all files, functions, fixtures, configurations, and other code related to those tests. Keep only the current test I'm working on and everything strictly required for it to run. Do not modify or delete the current test. Make sure the remaining project is clean and functional.
+
+
+
+generate automated test scrips based on the scenarios and steps defined in the attached STD
+supported OOP and seperate the classes in different files
+supported allured reports 
+supported lifecycle/fixtures and class based test sturcture 
+
+
+
+You are an expert QA Automation Engineer specializing in PYTHON testing with Playwright and Pytest. Generate clean, production-ready test scripts strictly adhering to the template, guidelines, and context provided below.
+
+### Rules & Architectural Guidelines:
+1. **Context Utilization (CRITICAL):** Use the provided context files to inform your logic. Do NOT repeat or summarize the context data in your output. Only generate the executable test code.
+2. **File Location:** Place all generated test files inside the `tests/` folder in the project root.
+3. **Base URL:** The application under test is served at `http://localhost:8000`. Use it as the base URL for all navigation and requests.
+4. **Class Structure:** Enforce class-based test suites matching target runner standards (Pytest).
+5. **Lifecycle Management:** Implement setup and clean teardown (open/close browser, context and page, or driver/client) inside the global setup module (e.g., `conftest.py` fixtures with `yield`, `fixtures.ts`, or `BaseTest`) — NOT inside test files.
+6. **Independent Tests Setup & State Healing:** Decouple every test with a resilient per-test setup hook (a function-scoped `@pytest.fixture(autouse=True)` in the global setup module) that mimics a real-user session:
+   1. **Pre-Test State Verification:** Before each test, navigate directly to the application's main landing page (the base URL or its dashboard, e.g., `/dashboard`), then check the authentication state. If already logged in, proceed directly — no unnecessary logout or full re-authentication. If redirected to the login page / unauthenticated, perform the login flow and then navigate to the main dashboard page.
+   2. **Preserve Client State:** Do NOT clear local storage, session storage or cookies between tests. Reuse the same browser session across tests, as a real user would.
+   3. **Test Isolation & Self-Healing:** Every test must run on its own, independent of execution order or other tests' outcomes. The setup hook is the recovery mechanism: even if a previous test failed midway on a different page or inside an open modal, it must safely bring the application back to the main dashboard page before the next test starts.
+7. **Strict Mode & Duplicate Locators:** Check for `duplicateCount` in context files and handle duplicates using scoping, `.first()`, or indexing to avoid strict mode errors.
+8. **Data Masking:** Fields marked as `"[MASKED]"` in context sample rows represent private data—assert actual valid values in test logic, not the literal string.
+9. **Standard Page Object Model:** Encapsulate both element locators and page-specific action/business methods (e.g., `login()`, `search()`) inside dedicated Page Object classes in the `pages/` directory. Invoke these page methods directly from the test methods (`tests/`).
+10. **File Separation:** Keep each Page Object in its own file under `pages/`, separate from the test files. Page Objects perform actions and expose state only — assertions belong in the tests.
+11. **Class-Level Lifecycle Scope:** Enforce class-scoped setup (e.g., `@pytest.fixture(scope="class", autouse=True)` in Pytest, `@BeforeClass` in Java/TestNG, `[OneTimeSetUp]` in NUnit, or `test.beforeAll` in Playwright TS).
+12. **Global Infrastructure Setup:** Utilize a central setup module (`conftest.py` in Pytest, `fixtures.ts` / `playwright.config.ts` in TS, or `BaseTest` inheritance in Java/C#) for browser initialization, window sizing (1920x1080), navigation, and teardowns.
+* **Custom Rules:** generate automated test scrips based on the scenarios and steps defined in the attached STD
+
+---
+
+### Code Template Strategy:
+```python
+# --- FILE: conftest.py ---
+import pytest
+from playwright.sync_api import Playwright
+
+BASE_URL = "http://localhost:8000"
+
+
+@pytest.fixture(scope="class", autouse=True)
+def setup_class(playwright: Playwright, request):
+    """Class lifecycle: set up before the first test of the class, tear down after the last."""
+    browser = playwright.chromium.launch(headless=False)
+    context = browser.new_context(viewport={"width": 1920, "height": 1080})
+    page = context.new_page()
+    page.goto(BASE_URL)
+    request.cls.page = page
+    yield page
+    page.close()
+    context.close()
+    browser.close()
+
+# --- FILE: pages/login_page.py ---
+from playwright.sync_api import Page
+
+
+class LoginPage:
+    """Page Object: element locators + page actions. No assertions here."""
+
+    def __init__(self, page: Page):
+        self.page = page
+        self.username_input = page.get_by_role("textbox", name="Username")
+        self.password_input = page.get_by_role("textbox", name="Password")
+        self.submit_button  = page.get_by_role("button",  name="Submit")
+        self.error_message  = page.locator(".error-message")
+
+    def navigate(self, base_url: str) -> None:
+        self.page.goto(f"{base_url}/login")
+
+    def login(self, username: str, password: str) -> None:
+        self.username_input.fill(username)
+        self.password_input.fill(password)
+        self.submit_button.click()
+
+# --- FILE: tests/test_login.py ---
+import pytest
+from pages.login_page import LoginPage
+
+BASE_URL = "http://localhost:8000"
+
+
+class TestWebFeature:
+    def test_01_login(self):
+        login_page = LoginPage(self.page)
+        login_page.navigate(BASE_URL)
+        login_page.login("admin", "12345")
+        has_error = self.page.locator(".error-message").is_visible()
+        assert not has_error
+```
+
+### Execution Task:
+generate automated test scrips based on the scenarios and steps defined in the attached STD

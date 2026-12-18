@@ -1,0 +1,1943 @@
+sourceUrl: http://localhost:8000/
+screenTitle: Vietnam Adventure
+screenTitleSource: heading
+extractionMode: autoCrawler
+crawlEngine: ruleBased
+screenIndex: 4
+discoveredVia:
+  fromScreen: My Trips
+  action: click
+  element:
+    role: button
+    name: View Details
+  decidedBy: rules
+extractionScope: page
+extractedAt: '2026-12-03T11:59:23.292407+00:00'
+rootSelector: body
+a11yTree:
+  tag: body
+  children:
+  - tag: header
+    role: banner
+    children:
+    - tag: div
+      children:
+      - tag: div
+        id: brand-link
+        testId: brand-link
+        children:
+        - tag: h1
+          role: heading
+          name: Trip Planner
+        - tag: span
+          name: v1
+      - tag: button
+        id: btn-reset-data
+        role: button
+        name: Reset Data
+        testId: btn-reset-data
+  - tag: main
+    id: app-main
+    role: main
+    children:
+    - tag: div
+      id: view-trips-list
+      hidden: true
+      children:
+      - tag: div
+        hidden: true
+        children:
+        - tag: div
+          hidden: true
+          children:
+          - tag: h2
+            role: heading
+            name: My Trips
+            hidden: true
+          - tag: p
+            id: trips-subtitle
+            name: 3 trips planned
+            hidden: true
+        - tag: button
+          id: btn-create-trip
+          role: button
+          name: Create Trip
+          hidden: true
+          testId: create-trip-btn
+      - tag: div
+        id: trips-grid
+        hidden: true
+        children:
+        - tag: div
+          hidden: true
+          testId: trip-card
+          children:
+          - tag: div
+            name: Vietnam
+            hidden: true
+          - tag: div
+            hidden: true
+            children:
+            - tag: h3
+              role: heading
+              name: Vietnam Adventure
+              hidden: true
+              testId: trip-name
+              duplicateCount: 2
+            - tag: span
+              name: Oct 1, 2026 — Oct 10, 2026
+              hidden: true
+            - tag: div
+              hidden: true
+              children:
+              - tag: span
+                name: 10 days
+                hidden: true
+              - tag: span
+                name: 52 activities
+                hidden: true
+            - tag: div
+              hidden: true
+              children:
+              - tag: button
+                role: button
+                name: View Details
+                hidden: true
+                testId: view-trip-btn
+                duplicateCount: 3
+              - tag: button
+                role: button
+                name: Edit
+                hidden: true
+                testId: edit-trip-btn
+                duplicateCount: 3
+              - tag: button
+                role: button
+                name: Delete
+                hidden: true
+                testId: delete-trip-btn
+                duplicateCount: 4
+        - tag: div
+          hidden: true
+          testId: trip-card
+          children:
+          - tag: div
+            name: Japan
+            hidden: true
+          - tag: div
+            hidden: true
+            children:
+            - tag: h3
+              role: heading
+              name: Tokyo Discovery
+              hidden: true
+              testId: trip-name
+            - tag: span
+              name: Nov 15, 2026 — Nov 22, 2026
+              hidden: true
+            - tag: div
+              hidden: true
+              children:
+              - tag: span
+                name: 8 days
+                hidden: true
+              - tag: span
+                name: 49 activities
+                hidden: true
+            - tag: div
+              hidden: true
+              children:
+              - tag: button
+                role: button
+                name: View Details
+                hidden: true
+                testId: view-trip-btn
+                duplicateCount: 3
+              - tag: button
+                role: button
+                name: Edit
+                hidden: true
+                testId: edit-trip-btn
+                duplicateCount: 3
+              - tag: button
+                role: button
+                name: Delete
+                hidden: true
+                testId: delete-trip-btn
+                duplicateCount: 4
+        - tag: div
+          hidden: true
+          testId: trip-card
+          children:
+          - tag: div
+            name: Europe (France → Italy → Switzerland → Germany → Netherlands → Belgium)
+            hidden: true
+          - tag: div
+            hidden: true
+            children:
+            - tag: h3
+              role: heading
+              name: European Backpacking
+              hidden: true
+              testId: trip-name
+            - tag: span
+              name: May 1, 2027 — May 14, 2027
+              hidden: true
+            - tag: div
+              hidden: true
+              children:
+              - tag: span
+                name: 14 days
+                hidden: true
+              - tag: span
+                name: 85 activities
+                hidden: true
+            - tag: div
+              hidden: true
+              children:
+              - tag: button
+                role: button
+                name: View Details
+                hidden: true
+                testId: view-trip-btn
+                duplicateCount: 3
+              - tag: button
+                role: button
+                name: Edit
+                hidden: true
+                testId: edit-trip-btn
+                duplicateCount: 3
+              - tag: button
+                role: button
+                name: Delete
+                hidden: true
+                testId: delete-trip-btn
+                duplicateCount: 4
+    - tag: div
+      id: view-trip-details
+      children:
+      - tag: button
+        id: btn-back-to-list
+        role: button
+        name: Back to Trips
+      - tag: div
+        id: trip-details-content
+        children:
+        - tag: div
+          children:
+          - tag: div
+            children:
+            - tag: div
+              name: Vietnam
+            - tag: h2
+              role: heading
+              name: Vietnam Adventure
+              testId: trip-details-name
+              duplicateCount: 2
+          - tag: div
+            children:
+            - tag: div
+              children:
+              - tag: div
+                children:
+                - tag: div
+                  name: Dates
+                - tag: div
+                  name: Oct 1, 2026 — Oct 10, 2026
+              - tag: div
+                children:
+                - tag: div
+                  name: Duration
+                - tag: div
+                  name: 10 days
+              - tag: div
+                children:
+                - tag: div
+                  name: Itinerary
+                - tag: div
+                  name: 10 days · 52 activities
+            - tag: div
+              children:
+              - tag: button
+                id: btn-edit-trip
+                role: button
+                name: Edit Trip
+                testId: details-edit-btn
+              - tag: button
+                id: btn-delete-trip
+                role: button
+                name: Delete
+                testId: details-delete-btn
+                duplicateCount: 4
+        - tag: div
+          children:
+          - tag: h3
+            role: heading
+            name: Itinerary
+          - tag: button
+            id: btn-add-day
+            role: button
+            name: Add Day
+            testId: add-day-btn
+        - tag: div
+          id: days-container
+          children:
+          - tag: div
+            testId: day-card
+            children:
+            - tag: div
+              children:
+              - tag: div
+                children:
+                - tag: div
+                  name: D1
+                - tag: div
+                  children:
+                  - tag: div
+                    name: Arrival in Hanoi
+                  - tag: div
+                    name: Oct 1, 2026
+              - tag: div
+                children:
+                - tag: button
+                  role: button
+                  name: Edit day
+                  testId: edit-day-btn
+                  duplicateCount: 10
+                - tag: button
+                  role: button
+                  name: Delete day
+                  testId: delete-day-btn
+                  duplicateCount: 10
+            - tag: div
+              children:
+              - tag: div
+                children:
+                - tag: div
+                  testId: activity-card
+                  children:
+                  - tag: div
+                    children:
+                    - tag: div
+                      name: Arrive in Hanoi
+                      testId: activity-name
+                    - tag: div
+                      name: Noi Bai International Airport
+                    - tag: div
+                      name: Arrive at 09:30, clear immigration, pick up SIM card at
+                        airport
+                  - tag: div
+                    children:
+                    - tag: button
+                      role: button
+                      name: Edit activity
+                      testId: edit-activity-btn
+                      duplicateCount: 52
+                    - tag: button
+                      role: button
+                      name: Delete activity
+                      testId: delete-activity-btn
+                      duplicateCount: 52
+                - tag: div
+                  testId: activity-card
+                  children:
+                  - tag: div
+                    children:
+                    - tag: div
+                      name: Transfer to hotel
+                      testId: activity-name
+                    - tag: div
+                      name: Old Quarter, Hanoi
+                    - tag: div
+                      name: Private taxi to Sofitel Legend Metropole, check in after
+                        14:00
+                  - tag: div
+                    children:
+                    - tag: button
+                      role: button
+                      name: Edit activity
+                      testId: edit-activity-btn
+                      duplicateCount: 52
+                    - tag: button
+                      role: button
+                      name: Delete activity
+                      testId: delete-activity-btn
+                      duplicateCount: 52
+                - tag: div
+                  testId: activity-card
+                  children:
+                  - tag: div
+                    children:
+                    - tag: div
+                      name: Old Quarter walking tour
+                      testId: activity-name
+                    - tag: div
+                      name: Hanoi Old Quarter
+                    - tag: div
+                      name: Explore 36 historic streets — each named for a traditional
+                        craft guild
+                  - tag: div
+                    children:
+                    - tag: button
+                      role: button
+                      name: Edit activity
+                      testId: edit-activity-btn
+                      duplicateCount: 52
+                    - tag: button
+                      role: button
+                      name: Delete activity
+                      testId: delete-activity-btn
+                      duplicateCount: 52
+                - tag: div
+                  testId: activity-card
+                  children:
+                  - tag: div
+                    children:
+                    - tag: div
+                      name: Dinner at Quan An Ngon
+                      testId: activity-name
+                    - tag: div
+                      name: Quan An Ngon Restaurant, 18 Phan Boi Chau
+                    - tag: div
+                      name: Street-food style restaurant — try pho bo, banh mi, and
+                        cha ca
+                  - tag: div
+                    children:
+                    - tag: button
+                      role: button
+                      name: Edit activity
+                      testId: edit-activity-btn
+                      duplicateCount: 52
+                    - tag: button
+                      role: button
+                      name: Delete activity
+                      testId: delete-activity-btn
+                      duplicateCount: 52
+              - tag: button
+                role: button
+                name: Add Activity
+                testId: add-activity-btn
+                duplicateCount: 10
+          - tag: div
+            testId: day-card
+            children:
+            - tag: div
+              children:
+              - tag: div
+                children:
+                - tag: div
+                  name: D2
+                - tag: div
+                  children:
+                  - tag: div
+                    name: Ha Long Bay Overnight Cruise
+                  - tag: div
+                    name: Oct 2, 2026
+              - tag: div
+                children:
+                - tag: button
+                  role: button
+                  name: Edit day
+                  testId: edit-day-btn
+                  duplicateCount: 10
+                - tag: button
+                  role: button
+                  name: Delete day
+                  testId: delete-day-btn
+                  duplicateCount: 10
+            - tag: div
+              children:
+              - tag: div
+                children:
+                - tag: div
+                  testId: activity-card
+                  children:
+                  - tag: div
+                    children:
+                    - tag: div
+                      name: Transfer to Ha Long Bay
+                      testId: activity-name
+                    - tag: div
+                      name: Ha Long City
+                    - tag: div
+                      name: Depart hotel at 08:00, 3.5-hour drive with comfort stop
+                        midway
+                  - tag: div
+                    children:
+                    - tag: button
+                      role: button
+                      name: Edit activity
+                      testId: edit-activity-btn
+                      duplicateCount: 52
+                    - tag: button
+                      role: button
+                      name: Delete activity
+                      testId: delete-activity-btn
+                      duplicateCount: 52
+                - tag: div
+                  testId: activity-card
+                  children:
+                  - tag: div
+                    children:
+                    - tag: div
+                      name: Embark Junk Boat
+                      testId: activity-name
+                    - tag: div
+                      name: Ha Long Bay Harbour
+                    - tag: div
+                      name: Board Aphrodite Cruise at 12:00, welcome drinks and lunch
+                        on board
+                  - tag: div
+                    children:
+                    - tag: button
+                      role: button
+                      name: Edit activity
+                      testId: edit-activity-btn
+                      duplicateCount: 52
+                    - tag: button
+                      role: button
+                      name: Delete activity
+                      testId: delete-activity-btn
+                      duplicateCount: 52
+                - tag: div
+                  testId: activity-card
+                  children:
+                  - tag: div
+                    children:
+                    - tag: div
+                      name: Kayaking at Luon Cave
+                      testId: activity-name
+                    - tag: div
+                      name: Luon Cave, Ha Long Bay
+                    - tag: div
+                      name: Paddle kayak through the sea cave arch to hidden lagoon
+                  - tag: div
+                    children:
+                    - tag: button
+                      role: button
+                      name: Edit activity
+                      testId: edit-activity-btn
+                      duplicateCount: 52
+                    - tag: button
+                      role: button
+                      name: Delete activity
+                      testId: delete-activity-btn
+                      duplicateCount: 52
+                - tag: div
+                  testId: activity-card
+                  children:
+                  - tag: div
+                    children:
+                    - tag: div
+                      name: Surprise Cave Visit
+                      testId: activity-name
+                    - tag: div
+                      name: Hang Sung Sot (Surprise Cave)
+                    - tag: div
+                      name: Largest cave in Ha Long — massive chambers with stalactite
+                        formations
+                  - tag: div
+                    children:
+                    - tag: button
+                      role: button
+                      name: Edit activity
+                      testId: edit-activity-btn
+                      duplicateCount: 52
+                    - tag: button
+                      role: button
+                      name: Delete activity
+                      testId: delete-activity-btn
+                      duplicateCount: 52
+                - tag: div
+                  testId: activity-card
+                  children:
+                  - tag: div
+                    children:
+                    - tag: div
+                      name: Sunset Tai Chi on Deck
+                      testId: activity-name
+                    - tag: div
+                      name: Aphrodite Cruise Sundeck
+                    - tag: div
+                      name: Group tai chi session with the cruise instructor at golden
+                        hour
+                  - tag: div
+                    children:
+                    - tag: button
+                      role: button
+                      name: Edit activity
+                      testId: edit-activity-btn
+                      duplicateCount: 52
+                    - tag: button
+                      role: button
+                      name: Delete activity
+                      testId: delete-activity-btn
+                      duplicateCount: 52
+                - tag: div
+                  testId: activity-card
+                  children:
+                  - tag: div
+                    children:
+                    - tag: div
+                      name: Seafood Dinner on Board
+                      testId: activity-name
+                    - tag: div
+                      name: Aphrodite Cruise Dining Room
+                    - tag: div
+                      name: Seven-course set menu featuring local seafood paired with
+                        Vietnamese wine
+                  - tag: div
+                    children:
+                    - tag: button
+                      role: button
+                      name: Edit activity
+                      testId: edit-activity-btn
+                      duplicateCount: 52
+                    - tag: button
+                      role: button
+                      name: Delete activity
+                      testId: delete-activity-btn
+                      duplicateCount: 52
+              - tag: button
+                role: button
+                name: Add Activity
+                testId: add-activity-btn
+                duplicateCount: 10
+          - tag: div
+            testId: day-card
+            children:
+            - tag: div
+              children:
+              - tag: div
+                children:
+                - tag: div
+                  name: D3
+                - tag: div
+                  children:
+                  - tag: div
+                    name: Ha Long to Hanoi — Flight to Da Nang
+                  - tag: div
+                    name: Oct 3, 2026
+              - tag: div
+                children:
+                - tag: button
+                  role: button
+                  name: Edit day
+                  testId: edit-day-btn
+                  duplicateCount: 10
+                - tag: button
+                  role: button
+                  name: Delete day
+                  testId: delete-day-btn
+                  duplicateCount: 10
+            - tag: div
+              children:
+              - tag: div
+                children:
+                - tag: div
+                  testId: activity-card
+                  children:
+                  - tag: div
+                    children:
+                    - tag: div
+                      name: Breakfast and disembark
+                      testId: activity-name
+                    - tag: div
+                      name: Ha Long Bay
+                    - tag: div
+                      name: Buffet breakfast on cruise, disembark at 09:30, drive
+                        back to Hanoi
+                  - tag: div
+                    children:
+                    - tag: button
+                      role: button
+                      name: Edit activity
+                      testId: edit-activity-btn
+                      duplicateCount: 52
+                    - tag: button
+                      role: button
+                      name: Delete activity
+                      testId: delete-activity-btn
+                      duplicateCount: 52
+                - tag: div
+                  testId: activity-card
+                  children:
+                  - tag: div
+                    children:
+                    - tag: div
+                      name: Lunch at Highway 4
+                      testId: activity-name
+                    - tag: div
+                      name: Highway 4 Restaurant, 17 Nguyen Hue
+                    - tag: div
+                      name: Traditional northern lunch — try bun cha and nem ran
+                  - tag: div
+                    children:
+                    - tag: button
+                      role: button
+                      name: Edit activity
+                      testId: edit-activity-btn
+                      duplicateCount: 52
+                    - tag: button
+                      role: button
+                      name: Delete activity
+                      testId: delete-activity-btn
+                      duplicateCount: 52
+                - tag: div
+                  testId: activity-card
+                  children:
+                  - tag: div
+                    children:
+                    - tag: div
+                      name: Flight to Da Nang
+                      testId: activity-name
+                    - tag: div
+                      name: Noi Bai (HAN) to Da Nang (DAD)
+                    - tag: div
+                      name: 'Vietnam Airlines VN134 departs 16:00, arrives 17:15.
+                        Booked online: confirmation #VN-88210'
+                  - tag: div
+                    children:
+                    - tag: button
+                      role: button
+                      name: Edit activity
+                      testId: edit-activity-btn
+                      duplicateCount: 52
+                    - tag: button
+                      role: button
+                      name: Delete activity
+                      testId: delete-activity-btn
+                      duplicateCount: 52
+                - tag: div
+                  testId: activity-card
+                  children:
+                  - tag: div
+                    children:
+                    - tag: div
+                      name: Check in Da Nang hotel
+                      testId: activity-name
+                    - tag: div
+                      name: InterContinental Danang Sun Peninsula Resort
+                    - tag: div
+                      name: Transfer via resort shuttle, beachfront villa with private
+                        pool
+                  - tag: div
+                    children:
+                    - tag: button
+                      role: button
+                      name: Edit activity
+                      testId: edit-activity-btn
+                      duplicateCount: 52
+                    - tag: button
+                      role: button
+                      name: Delete activity
+                      testId: delete-activity-btn
+                      duplicateCount: 52
+              - tag: button
+                role: button
+                name: Add Activity
+                testId: add-activity-btn
+                duplicateCount: 10
+          - tag: div
+            testId: day-card
+            children:
+            - tag: div
+              children:
+              - tag: div
+                children:
+                - tag: div
+                  name: D4
+                - tag: div
+                  children:
+                  - tag: div
+                    name: Hoi An Ancient Town
+                  - tag: div
+                    name: Oct 4, 2026
+              - tag: div
+                children:
+                - tag: button
+                  role: button
+                  name: Edit day
+                  testId: edit-day-btn
+                  duplicateCount: 10
+                - tag: button
+                  role: button
+                  name: Delete day
+                  testId: delete-day-btn
+                  duplicateCount: 10
+            - tag: div
+              children:
+              - tag: div
+                children:
+                - tag: div
+                  testId: activity-card
+                  children:
+                  - tag: div
+                    children:
+                    - tag: div
+                      name: Private transfer to Hoi An
+                      testId: activity-name
+                    - tag: div
+                      name: Da Nang to Hoi An
+                    - tag: div
+                      name: 45-minute drive, depart hotel at 09:00
+                  - tag: div
+                    children:
+                    - tag: button
+                      role: button
+                      name: Edit activity
+                      testId: edit-activity-btn
+                      duplicateCount: 52
+                    - tag: button
+                      role: button
+                      name: Delete activity
+                      testId: delete-activity-btn
+                      duplicateCount: 52
+                - tag: div
+                  testId: activity-card
+                  children:
+                  - tag: div
+                    children:
+                    - tag: div
+                      name: Japanese Covered Bridge
+                      testId: activity-name
+                    - tag: div
+                      name: Hoi An Ancient Town
+                    - tag: div
+                      name: Iconic 16th-century wooden bridge built by Japanese trading
+                        community
+                  - tag: div
+                    children:
+                    - tag: button
+                      role: button
+                      name: Edit activity
+                      testId: edit-activity-btn
+                      duplicateCount: 52
+                    - tag: button
+                      role: button
+                      name: Delete activity
+                      testId: delete-activity-btn
+                      duplicateCount: 52
+                - tag: div
+                  testId: activity-card
+                  children:
+                  - tag: div
+                    children:
+                    - tag: div
+                      name: Tan Ky House Tour
+                      testId: activity-name
+                    - tag: div
+                      name: 101 Nguyen Thai Hoc
+                    - tag: div
+                      name: 200-year-old traditional merchant house with Chinese and
+                        Japanese architecture
+                  - tag: div
+                    children:
+                    - tag: button
+                      role: button
+                      name: Edit activity
+                      testId: edit-activity-btn
+                      duplicateCount: 52
+                    - tag: button
+                      role: button
+                      name: Delete activity
+                      testId: delete-activity-btn
+                      duplicateCount: 52
+                - tag: div
+                  testId: activity-card
+                  children:
+                  - tag: div
+                    children:
+                    - tag: div
+                      name: Lunch at Cargo Club
+                      testId: activity-name
+                    - tag: div
+                      name: Cargo Club Restaurant, 100 Nguyen Thai Hoc
+                    - tag: div
+                      name: Riverside dining — try cao lau (Hoi An specialty noodles)
+                        and white rose dumplings
+                  - tag: div
+                    children:
+                    - tag: button
+                      role: button
+                      name: Edit activity
+                      testId: edit-activity-btn
+                      duplicateCount: 52
+                    - tag: button
+                      role: button
+                      name: Delete activity
+                      testId: delete-activity-btn
+                      duplicateCount: 52
+                - tag: div
+                  testId: activity-card
+                  children:
+                  - tag: div
+                    children:
+                    - tag: div
+                      name: An Bang Beach Afternoon
+                      testId: activity-name
+                    - tag: div
+                      name: An Bang Beach, Hoi An
+                    - tag: div
+                      name: Relax on sand, optional coconut boat tour through water
+                        palm forest
+                  - tag: div
+                    children:
+                    - tag: button
+                      role: button
+                      name: Edit activity
+                      testId: edit-activity-btn
+                      duplicateCount: 52
+                    - tag: button
+                      role: button
+                      name: Delete activity
+                      testId: delete-activity-btn
+                      duplicateCount: 52
+                - tag: div
+                  testId: activity-card
+                  children:
+                  - tag: div
+                    children:
+                    - tag: div
+                      name: Hoi An Night Markets & Lanterns
+                      testId: activity-name
+                    - tag: div
+                      name: Thu Bon Riverfront, Hoi An
+                    - tag: div
+                      name: Lantern release ceremony on the river at 20:00, then street
+                        food walk
+                  - tag: div
+                    children:
+                    - tag: button
+                      role: button
+                      name: Edit activity
+                      testId: edit-activity-btn
+                      duplicateCount: 52
+                    - tag: button
+                      role: button
+                      name: Delete activity
+                      testId: delete-activity-btn
+                      duplicateCount: 52
+              - tag: button
+                role: button
+                name: Add Activity
+                testId: add-activity-btn
+                duplicateCount: 10
+          - tag: div
+            testId: day-card
+            children:
+            - tag: div
+              children:
+              - tag: div
+                children:
+                - tag: div
+                  name: D5
+                - tag: div
+                  children:
+                  - tag: div
+                    name: My Son Sanctuary & Da Nang Beach
+                  - tag: div
+                    name: Oct 5, 2026
+              - tag: div
+                children:
+                - tag: button
+                  role: button
+                  name: Edit day
+                  testId: edit-day-btn
+                  duplicateCount: 10
+                - tag: button
+                  role: button
+                  name: Delete day
+                  testId: delete-day-btn
+                  duplicateCount: 10
+            - tag: div
+              children:
+              - tag: div
+                children:
+                - tag: div
+                  testId: activity-card
+                  children:
+                  - tag: div
+                    children:
+                    - tag: div
+                      name: Day trip to My Son
+                      testId: activity-name
+                    - tag: div
+                      name: My Son Sanctuary, Quang Nam
+                    - tag: div
+                      name: Depart 07:30 to beat the heat. Ancient Cham Hindu temple
+                        ruins dating from 4th century
+                  - tag: div
+                    children:
+                    - tag: button
+                      role: button
+                      name: Edit activity
+                      testId: edit-activity-btn
+                      duplicateCount: 52
+                    - tag: button
+                      role: button
+                      name: Delete activity
+                      testId: delete-activity-btn
+                      duplicateCount: 52
+                - tag: div
+                  testId: activity-card
+                  children:
+                  - tag: div
+                    children:
+                    - tag: div
+                      name: Guided temple tour
+                      testId: activity-name
+                    - tag: div
+                      name: Group B & C Temples, My Son
+                    - tag: div
+                      name: UNESCO World Heritage site — former royal ceremonial center
+                        of Champa kingdom
+                  - tag: div
+                    children:
+                    - tag: button
+                      role: button
+                      name: Edit activity
+                      testId: edit-activity-btn
+                      duplicateCount: 52
+                    - tag: button
+                      role: button
+                      name: Delete activity
+                      testId: delete-activity-btn
+                      duplicateCount: 52
+                - tag: div
+                  testId: activity-card
+                  children:
+                  - tag: div
+                    children:
+                    - tag: div
+                      name: Return to Da Nang
+                      testId: activity-name
+                    - tag: div
+                      name: Da Nang
+                    - tag: div
+                      name: Lunch en route at a countryside restaurant specializing
+                        in mi quang noodles
+                  - tag: div
+                    children:
+                    - tag: button
+                      role: button
+                      name: Edit activity
+                      testId: edit-activity-btn
+                      duplicateCount: 52
+                    - tag: button
+                      role: button
+                      name: Delete activity
+                      testId: delete-activity-btn
+                      duplicateCount: 52
+                - tag: div
+                  testId: activity-card
+                  children:
+                  - tag: div
+                    children:
+                    - tag: div
+                      name: China Beach Afternoon
+                      testId: activity-name
+                    - tag: div
+                      name: My Khe Beach (China Beach)
+                    - tag: div
+                      name: Sunbathing and late-afternoon swim at the famous beach
+                        featured in 'Apocalypse Now'
+                  - tag: div
+                    children:
+                    - tag: button
+                      role: button
+                      name: Edit activity
+                      testId: edit-activity-btn
+                      duplicateCount: 52
+                    - tag: button
+                      role: button
+                      name: Delete activity
+                      testId: delete-activity-btn
+                      duplicateCount: 52
+                - tag: div
+                  testId: activity-card
+                  children:
+                  - tag: div
+                    children:
+                    - tag: div
+                      name: Marble Mountains visit
+                      testId: activity-name
+                    - tag: div
+                      name: Ngu Hanh Son (Marble Mountains)
+                    - tag: div
+                      name: Climb Thuy Son (Water Mountain) for sunset views over
+                        Da Nang Bay
+                  - tag: div
+                    children:
+                    - tag: button
+                      role: button
+                      name: Edit activity
+                      testId: edit-activity-btn
+                      duplicateCount: 52
+                    - tag: button
+                      role: button
+                      name: Delete activity
+                      testId: delete-activity-btn
+                      duplicateCount: 52
+                - tag: div
+                  testId: activity-card
+                  children:
+                  - tag: div
+                    children:
+                    - tag: div
+                      name: Seafood dinner at Son Tra Night Market
+                      testId: activity-name
+                    - tag: div
+                      name: Son Tra Night Market, Da Nang
+                    - tag: div
+                      name: Fresh grilled fish, squid, and tiger prawns picked live
+                        from tanks
+                  - tag: div
+                    children:
+                    - tag: button
+                      role: button
+                      name: Edit activity
+                      testId: edit-activity-btn
+                      duplicateCount: 52
+                    - tag: button
+                      role: button
+                      name: Delete activity
+                      testId: delete-activity-btn
+                      duplicateCount: 52
+              - tag: button
+                role: button
+                name: Add Activity
+                testId: add-activity-btn
+                duplicateCount: 10
+          - tag: div
+            testId: day-card
+            children:
+            - tag: div
+              children:
+              - tag: div
+                children:
+                - tag: div
+                  name: D6
+                - tag: div
+                  children:
+                  - tag: div
+                    name: Ba Na Hills & Golden Bridge
+                  - tag: div
+                    name: Oct 6, 2026
+              - tag: div
+                children:
+                - tag: button
+                  role: button
+                  name: Edit day
+                  testId: edit-day-btn
+                  duplicateCount: 10
+                - tag: button
+                  role: button
+                  name: Delete day
+                  testId: delete-day-btn
+                  duplicateCount: 10
+            - tag: div
+              children:
+              - tag: div
+                children:
+                - tag: div
+                  testId: activity-card
+                  children:
+                  - tag: div
+                    children:
+                    - tag: div
+                      name: Morning cable car to Ba Na
+                      testId: activity-name
+                    - tag: div
+                      name: Ba Na Hills Mountain Resort
+                    - tag: div
+                      name: World's longest non-stop single-track cable car (5.8km).
+                        Departs 08:30
+                  - tag: div
+                    children:
+                    - tag: button
+                      role: button
+                      name: Edit activity
+                      testId: edit-activity-btn
+                      duplicateCount: 52
+                    - tag: button
+                      role: button
+                      name: Delete activity
+                      testId: delete-activity-btn
+                      duplicateCount: 52
+                - tag: div
+                  testId: activity-card
+                  children:
+                  - tag: div
+                    children:
+                    - tag: div
+                      name: Golden Bridge (Cau Vang)
+                      testId: activity-name
+                    - tag: div
+                      name: Ba Na Hills
+                    - tag: div
+                      name: Iconic pedestrian bridge held aloft by two giant stone
+                        hands
+                  - tag: div
+                    children:
+                    - tag: button
+                      role: button
+                      name: Edit activity
+                      testId: edit-activity-btn
+                      duplicateCount: 52
+                    - tag: button
+                      role: button
+                      name: Delete activity
+                      testId: delete-activity-btn
+                      duplicateCount: 52
+                - tag: div
+                  testId: activity-card
+                  children:
+                  - tag: div
+                    children:
+                    - tag: div
+                      name: French Village Walk
+                      testId: activity-name
+                    - tag: div
+                      name: Mercure Danang French Village
+                    - tag: div
+                      name: Replica European town square with cobblestone streets,
+                        cathedral, and vineyard tour
+                  - tag: div
+                    children:
+                    - tag: button
+                      role: button
+                      name: Edit activity
+                      testId: edit-activity-btn
+                      duplicateCount: 52
+                    - tag: button
+                      role: button
+                      name: Delete activity
+                      testId: delete-activity-btn
+                      duplicateCount: 52
+                - tag: div
+                  testId: activity-card
+                  children:
+                  - tag: div
+                    children:
+                    - tag: div
+                      name: Lunch at Morin Restaurant
+                      testId: activity-name
+                    - tag: div
+                      name: Ba Na Hills
+                    - tag: div
+                      name: Formal French set menu at the hillside heritage restaurant
+                  - tag: div
+                    children:
+                    - tag: button
+                      role: button
+                      name: Edit activity
+                      testId: edit-activity-btn
+                      duplicateCount: 52
+                    - tag: button
+                      role: button
+                      name: Delete activity
+                      testId: delete-activity-btn
+                      duplicateCount: 52
+                - tag: div
+                  testId: activity-card
+                  children:
+                  - tag: div
+                    children:
+                    - tag: div
+                      name: Fantasy Park
+                      testId: activity-name
+                    - tag: div
+                      name: Ba Na Hills Fantasy Park
+                    - tag: div
+                      name: Indoor amusement hall with the Alpine Coaster and carousel
+                        ride
+                  - tag: div
+                    children:
+                    - tag: button
+                      role: button
+                      name: Edit activity
+                      testId: edit-activity-btn
+                      duplicateCount: 52
+                    - tag: button
+                      role: button
+                      name: Delete activity
+                      testId: delete-activity-btn
+                      duplicateCount: 52
+                - tag: div
+                  testId: activity-card
+                  children:
+                  - tag: div
+                    children:
+                    - tag: div
+                      name: Return to hotel
+                      testId: activity-name
+                    - tag: div
+                      name: Da Nang
+                    - tag: div
+                      name: Cable car descends at 17:00, resort shuttle pickup
+                  - tag: div
+                    children:
+                    - tag: button
+                      role: button
+                      name: Edit activity
+                      testId: edit-activity-btn
+                      duplicateCount: 52
+                    - tag: button
+                      role: button
+                      name: Delete activity
+                      testId: delete-activity-btn
+                      duplicateCount: 52
+              - tag: button
+                role: button
+                name: Add Activity
+                testId: add-activity-btn
+                duplicateCount: 10
+          - tag: div
+            testId: day-card
+            children:
+            - tag: div
+              children:
+              - tag: div
+                children:
+                - tag: div
+                  name: D7
+                - tag: div
+                  children:
+                  - tag: div
+                    name: Da Nang to Ho Chi Minh City
+                  - tag: div
+                    name: Oct 7, 2026
+              - tag: div
+                children:
+                - tag: button
+                  role: button
+                  name: Edit day
+                  testId: edit-day-btn
+                  duplicateCount: 10
+                - tag: button
+                  role: button
+                  name: Delete day
+                  testId: delete-day-btn
+                  duplicateCount: 10
+            - tag: div
+              children:
+              - tag: div
+                children:
+                - tag: div
+                  testId: activity-card
+                  children:
+                  - tag: div
+                    children:
+                    - tag: div
+                      name: Check out and airport transfer
+                      testId: activity-name
+                    - tag: div
+                      name: Da Nang International Airport (DAD)
+                    - tag: div
+                      name: Leave hotel 10:30 for 13:00 departure
+                  - tag: div
+                    children:
+                    - tag: button
+                      role: button
+                      name: Edit activity
+                      testId: edit-activity-btn
+                      duplicateCount: 52
+                    - tag: button
+                      role: button
+                      name: Delete activity
+                      testId: delete-activity-btn
+                      duplicateCount: 52
+                - tag: div
+                  testId: activity-card
+                  children:
+                  - tag: div
+                    children:
+                    - tag: div
+                      name: Flight to HCMC
+                      testId: activity-name
+                    - tag: div
+                      name: DAD to SGN (Tan Son Nhat)
+                    - tag: div
+                      name: VietJet Air VJ188, arrives 14:25. Seat 14A (window)
+                  - tag: div
+                    children:
+                    - tag: button
+                      role: button
+                      name: Edit activity
+                      testId: edit-activity-btn
+                      duplicateCount: 52
+                    - tag: button
+                      role: button
+                      name: Delete activity
+                      testId: delete-activity-btn
+                      duplicateCount: 52
+                - tag: div
+                  testId: activity-card
+                  children:
+                  - tag: div
+                    children:
+                    - tag: div
+                      name: Hotel check-in
+                      testId: activity-name
+                    - tag: div
+                      name: Park Hyatt Saigon, District 1
+                    - tag: div
+                      name: Luxury colonial-style hotel opposite the Opera House
+                  - tag: div
+                    children:
+                    - tag: button
+                      role: button
+                      name: Edit activity
+                      testId: edit-activity-btn
+                      duplicateCount: 52
+                    - tag: button
+                      role: button
+                      name: Delete activity
+                      testId: delete-activity-btn
+                      duplicateCount: 52
+                - tag: div
+                  testId: activity-card
+                  children:
+                  - tag: div
+                    children:
+                    - tag: div
+                      name: Notre-Dame Cathedral & Post Office
+                      testId: activity-name
+                    - tag: div
+                      name: District 1, Ho Chi Minh City
+                    - tag: div
+                      name: Walking tour of French colonial landmarks — Saigon Notre-Dame
+                        Basilica and Central Post Office
+                  - tag: div
+                    children:
+                    - tag: button
+                      role: button
+                      name: Edit activity
+                      testId: edit-activity-btn
+                      duplicateCount: 52
+                    - tag: button
+                      role: button
+                      name: Delete activity
+                      testId: delete-activity-btn
+                      duplicateCount: 52
+                - tag: div
+                  testId: activity-card
+                  children:
+                  - tag: div
+                    children:
+                    - tag: div
+                      name: Opera House Dinner Show
+                      testId: activity-name
+                    - tag: div
+                      name: Saigon Opera House
+                    - tag: div
+                      name: 'AO Show — a contemporary Vietnamese circus performance
+                        at 20:00. Tickets: Orch Row 5'
+                  - tag: div
+                    children:
+                    - tag: button
+                      role: button
+                      name: Edit activity
+                      testId: edit-activity-btn
+                      duplicateCount: 52
+                    - tag: button
+                      role: button
+                      name: Delete activity
+                      testId: delete-activity-btn
+                      duplicateCount: 52
+              - tag: button
+                role: button
+                name: Add Activity
+                testId: add-activity-btn
+                duplicateCount: 10
+          - tag: div
+            testId: day-card
+            children:
+            - tag: div
+              children:
+              - tag: div
+                children:
+                - tag: div
+                  name: D8
+                - tag: div
+                  children:
+                  - tag: div
+                    name: Cu Chi Tunnels & War Remnants
+                  - tag: div
+                    name: Oct 8, 2026
+              - tag: div
+                children:
+                - tag: button
+                  role: button
+                  name: Edit day
+                  testId: edit-day-btn
+                  duplicateCount: 10
+                - tag: button
+                  role: button
+                  name: Delete day
+                  testId: delete-day-btn
+                  duplicateCount: 10
+            - tag: div
+              children:
+              - tag: div
+                children:
+                - tag: div
+                  testId: activity-card
+                  children:
+                  - tag: div
+                    children:
+                    - tag: div
+                      name: Morning Cu Chi Tunnels tour
+                      testId: activity-name
+                    - tag: div
+                      name: Cu Chi Tunnels, Cu Chi District
+                    - tag: div
+                      name: 60km NW of HCMC. Visit Ben Dinh section of the 250km Viet
+                        Cong tunnel network
+                  - tag: div
+                    children:
+                    - tag: button
+                      role: button
+                      name: Edit activity
+                      testId: edit-activity-btn
+                      duplicateCount: 52
+                    - tag: button
+                      role: button
+                      name: Delete activity
+                      testId: delete-activity-btn
+                      duplicateCount: 52
+                - tag: div
+                  testId: activity-card
+                  children:
+                  - tag: div
+                    children:
+                    - tag: div
+                      name: Shooting range experience
+                      testId: activity-name
+                    - tag: div
+                      name: Cu Chi Shooting Range
+                    - tag: div
+                      name: 'Optional: fire historic WWII-era rifles (M16, AK-47)
+                        at the licensed range'
+                  - tag: div
+                    children:
+                    - tag: button
+                      role: button
+                      name: Edit activity
+                      testId: edit-activity-btn
+                      duplicateCount: 52
+                    - tag: button
+                      role: button
+                      name: Delete activity
+                      testId: delete-activity-btn
+                      duplicateCount: 52
+                - tag: div
+                  testId: activity-card
+                  children:
+                  - tag: div
+                    children:
+                    - tag: div
+                      name: Lunch back in the city
+                      testId: activity-name
+                    - tag: div
+                      name: Secret Garden Restaurant, District 1
+                    - tag: div
+                      name: Rooftop garden serving contemporary Vietnamese cuisine
+                  - tag: div
+                    children:
+                    - tag: button
+                      role: button
+                      name: Edit activity
+                      testId: edit-activity-btn
+                      duplicateCount: 52
+                    - tag: button
+                      role: button
+                      name: Delete activity
+                      testId: delete-activity-btn
+                      duplicateCount: 52
+                - tag: div
+                  testId: activity-card
+                  children:
+                  - tag: div
+                    children:
+                    - tag: div
+                      name: War Remnants Museum
+                      testId: activity-name
+                    - tag: div
+                      name: 28 Vo Van Tan, District 3
+                    - tag: div
+                      name: Exhibitions documenting the Vietnam/American War. Allow
+                        2-3 hours
+                  - tag: div
+                    children:
+                    - tag: button
+                      role: button
+                      name: Edit activity
+                      testId: edit-activity-btn
+                      duplicateCount: 52
+                    - tag: button
+                      role: button
+                      name: Delete activity
+                      testId: delete-activity-btn
+                      duplicateCount: 52
+                - tag: div
+                  testId: activity-card
+                  children:
+                  - tag: div
+                    children:
+                    - tag: div
+                      name: Rooftop drinks at Chill Skybar
+                      testId: activity-name
+                    - tag: div
+                      name: AB Tower, 76A Le Lai, District 1
+                    - tag: div
+                      name: Sundown cocktails on the 26th floor with panoramic Saigon
+                        skyline views
+                  - tag: div
+                    children:
+                    - tag: button
+                      role: button
+                      name: Edit activity
+                      testId: edit-activity-btn
+                      duplicateCount: 52
+                    - tag: button
+                      role: button
+                      name: Delete activity
+                      testId: delete-activity-btn
+                      duplicateCount: 52
+                - tag: div
+                  testId: activity-card
+                  children:
+                  - tag: div
+                    children:
+                    - tag: div
+                      name: Dinner at Nha Hang Ngon
+                      testId: activity-name
+                    - tag: div
+                      name: 160 Pasteur, District 1
+                    - tag: div
+                      name: Open-air dining hall — 30+ stalls serving regional specialties
+                        from all over Vietnam
+                  - tag: div
+                    children:
+                    - tag: button
+                      role: button
+                      name: Edit activity
+                      testId: edit-activity-btn
+                      duplicateCount: 52
+                    - tag: button
+                      role: button
+                      name: Delete activity
+                      testId: delete-activity-btn
+                      duplicateCount: 52
+              - tag: button
+                role: button
+                name: Add Activity
+                testId: add-activity-btn
+                duplicateCount: 10
+          - tag: div
+            testId: day-card
+            children:
+            - tag: div
+              children:
+              - tag: div
+                children:
+                - tag: div
+                  name: D9
+                - tag: div
+                  children:
+                  - tag: div
+                    name: Mekong Delta Day Tour
+                  - tag: div
+                    name: Oct 9, 2026
+              - tag: div
+                children:
+                - tag: button
+                  role: button
+                  name: Edit day
+                  testId: edit-day-btn
+                  duplicateCount: 10
+                - tag: button
+                  role: button
+                  name: Delete day
+                  testId: delete-day-btn
+                  duplicateCount: 10
+            - tag: div
+              children:
+              - tag: div
+                children:
+                - tag: div
+                  testId: activity-card
+                  children:
+                  - tag: div
+                    children:
+                    - tag: div
+                      name: Depart for Cai Be
+                      testId: activity-name
+                    - tag: div
+                      name: Cai Be, Tien Giang Province
+                    - tag: div
+                      name: Hotel pickup 07:30, 2-hour drive south to the Mekong Delta
+                  - tag: div
+                    children:
+                    - tag: button
+                      role: button
+                      name: Edit activity
+                      testId: edit-activity-btn
+                      duplicateCount: 52
+                    - tag: button
+                      role: button
+                      name: Delete activity
+                      testId: delete-activity-btn
+                      duplicateCount: 52
+                - tag: div
+                  testId: activity-card
+                  children:
+                  - tag: div
+                    children:
+                    - tag: div
+                      name: Cai Be Floating Market
+                      testId: activity-name
+                    - tag: div
+                      name: Cai Be Floating Market
+                    - tag: div
+                      name: Boat tour of the wholesale floating market — watch boats
+                        display produce on tall poles
+                  - tag: div
+                    children:
+                    - tag: button
+                      role: button
+                      name: Edit activity
+                      testId: edit-activity-btn
+                      duplicateCount: 52
+                    - tag: button
+                      role: button
+                      name: Delete activity
+                      testId: delete-activity-btn
+                      duplicateCount: 52
+                - tag: div
+                  testId: activity-card
+                  children:
+                  - tag: div
+                    children:
+                    - tag: div
+                      name: Coconut candy workshop
+                      testId: activity-name
+                    - tag: div
+                      name: Unicorn Island, Mekong Delta
+                    - tag: div
+                      name: Visit a family workshop producing coconut candy and puffed
+                        rice cakes
+                  - tag: div
+                    children:
+                    - tag: button
+                      role: button
+                      name: Edit activity
+                      testId: edit-activity-btn
+                      duplicateCount: 52
+                    - tag: button
+                      role: button
+                      name: Delete activity
+                      testId: delete-activity-btn
+                      duplicateCount: 52
+                - tag: div
+                  testId: activity-card
+                  children:
+                  - tag: div
+                    children:
+                    - tag: div
+                      name: Rowing sampan through canals
+                      testId: activity-name
+                    - tag: div
+                      name: Tan Phong Island
+                    - tag: div
+                      name: Narrow palm-shaded canals traversed by traditional 2-person
+                        rowing boat
+                  - tag: div
+                    children:
+                    - tag: button
+                      role: button
+                      name: Edit activity
+                      testId: edit-activity-btn
+                      duplicateCount: 52
+                    - tag: button
+                      role: button
+                      name: Delete activity
+                      testId: delete-activity-btn
+                      duplicateCount: 52
+                - tag: div
+                  testId: activity-card
+                  children:
+                  - tag: div
+                    children:
+                    - tag: div
+                      name: Lunch on the river
+                      testId: activity-name
+                    - tag: div
+                      name: Restaurant on stilts, Mekong River
+                    - tag: div
+                      name: Elephant-ear fish deep-fried whole, served with mango
+                        salad and tamarind sauce
+                  - tag: div
+                    children:
+                    - tag: button
+                      role: button
+                      name: Edit activity
+                      testId: edit-activity-btn
+                      duplicateCount: 52
+                    - tag: button
+                      role: button
+                      name: Delete activity
+                      testId: delete-activity-btn
+                      duplicateCount: 52
+                - tag: div
+                  testId: activity-card
+                  children:
+                  - tag: div
+                    children:
+                    - tag: div
+                      name: Return to HCMC
+                      testId: activity-name
+                    - tag: div
+                      name: Ho Chi Minh City
+                    - tag: div
+                      name: Depart delta 15:00, arrive city 17:30. Evening at leisure
+                  - tag: div
+                    children:
+                    - tag: button
+                      role: button
+                      name: Edit activity
+                      testId: edit-activity-btn
+                      duplicateCount: 52
+                    - tag: button
+                      role: button
+                      name: Delete activity
+                      testId: delete-activity-btn
+                      duplicateCount: 52
+              - tag: button
+                role: button
+                name: Add Activity
+                testId: add-activity-btn
+                duplicateCount: 10
+          - tag: div
+            testId: day-card
+            children:
+            - tag: div
+              children:
+              - tag: div
+                children:
+                - tag: div
+                  name: D10
+                - tag: div
+                  children:
+                  - tag: div
+                    name: Departure
+                  - tag: div
+                    name: Oct 10, 2026
+              - tag: div
+                children:
+                - tag: button
+                  role: button
+                  name: Edit day
+                  testId: edit-day-btn
+                  duplicateCount: 10
+                - tag: button
+                  role: button
+                  name: Delete day
+                  testId: delete-day-btn
+                  duplicateCount: 10
+            - tag: div
+              children:
+              - tag: div
+                children:
+                - tag: div
+                  testId: activity-card
+                  children:
+                  - tag: div
+                    children:
+                    - tag: div
+                      name: Breakfast buffet
+                      testId: activity-name
+                    - tag: div
+                      name: Park Hyatt Saigon
+                    - tag: div
+                      name: Last Vietnamese breakfast — banh cuon, pho, fresh tropical
+                        fruit plate
+                  - tag: div
+                    children:
+                    - tag: button
+                      role: button
+                      name: Edit activity
+                      testId: edit-activity-btn
+                      duplicateCount: 52
+                    - tag: button
+                      role: button
+                      name: Delete activity
+                      testId: delete-activity-btn
+                      duplicateCount: 52
+                - tag: div
+                  testId: activity-card
+                  children:
+                  - tag: div
+                    children:
+                    - tag: div
+                      name: Last-minute shopping
+                      testId: activity-name
+                    - tag: div
+                      name: Ben Thanh Market, District 1
+                    - tag: div
+                      name: Pick up silk scarves, coffee beans, lacquerware, and fish
+                        sauce souvenirs
+                  - tag: div
+                    children:
+                    - tag: button
+                      role: button
+                      name: Edit activity
+                      testId: edit-activity-btn
+                      duplicateCount: 52
+                    - tag: button
+                      role: button
+                      name: Delete activity
+                      testId: delete-activity-btn
+                      duplicateCount: 52
+                - tag: div
+                  testId: activity-card
+                  children:
+                  - tag: div
+                    children:
+                    - tag: div
+                      name: Airport transfer
+                      testId: activity-name
+                    - tag: div
+                      name: Tan Son Nhat International Airport (SGN)
+                    - tag: div
+                      name: Depart hotel 11:30 for 15:00 international flight home.
+                        Check in 3 hours early
+                  - tag: div
+                    children:
+                    - tag: button
+                      role: button
+                      name: Edit activity
+                      testId: edit-activity-btn
+                      duplicateCount: 52
+                    - tag: button
+                      role: button
+                      name: Delete activity
+                      testId: delete-activity-btn
+                      duplicateCount: 52
+              - tag: button
+                role: button
+                name: Add Activity
+                testId: add-activity-btn
+                duplicateCount: 10
+duplicateCountSummary:
+  heading:Vietnam Adventure: 2
+  button:View Details: 3
+  button:Edit: 3
+  button:Delete: 4
+  button:Edit day: 10
+  button:Delete day: 10
+  button:Edit activity: 52
+  button:Delete activity: 52
+  button:Add Activity: 10
