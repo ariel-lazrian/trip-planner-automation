@@ -280,6 +280,10 @@ a11yTree:
                   id: field-end-date
                   role: textbox
                   testId: trip-end-date-input
+              - tag: button
+                role: button
+                name: Open calendar
+                expanded: false
           - tag: div
             children:
             - tag: button

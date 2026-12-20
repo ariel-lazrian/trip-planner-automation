@@ -43,10 +43,7 @@ class TestCreateTripRequiredFields:
         expect(details.trip_details_content).to_contain_text(expected_date_range)
         expect(details.trip_duration).to_have_text(expected_duration)
 
-    @pytest.mark.parametrize(
-        "trip_data",
-        VALID_TRIP_CREATION_CASES
-    )
+    @pytest.mark.parametrize("trip_data", VALID_TRIP_CREATION_CASES)
     def test_created_trip_appears_in_trips_list(
         self, all_pages: AllPages, trip_data: TripData
     ):
@@ -60,12 +57,12 @@ class TestCreateTripRequiredFields:
         expected_activities = f"{_ACTIVITIES_COUNT} activities"
         planner = all_pages.trip_planner_page
         trips_before = planner.get_trip_count()
-   
-        planner.create_trip(**trip_data)
+
+        planner.create_trip(**trip_data, select_date=True)
         all_pages.trip_details_page.back_to_trips()
 
         expect(planner.my_trips_heading).to_be_visible()
-    
+
         expect(planner.trip_cards_locator).to_have_count(trips_before + 1)
         card = planner.trip_card(trip_data["name"]).last
         expect(planner.trip_card_name(trip_data["name"]).last).to_have_text(

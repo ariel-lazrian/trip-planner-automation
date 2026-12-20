@@ -57,9 +57,12 @@ class TripPlannerPage(BasePage):
         destination: str,
         start_date: str,
         end_date: str,
+        select_date: bool = False,
     ) -> None:
         self.click(self.create_trip_button)
-        self.trip_form.create_trip(name, destination, start_date, end_date)
+        self.trip_form.create_trip(
+            name, destination, start_date, end_date, select_date
+        )
 
 
         
@@ -75,9 +78,12 @@ class TripPlannerPage(BasePage):
         destination: str,
         start_date: str,
         end_date: str,
+        select_date: bool = False,
     ) -> None:
         self.click(self.trip_card(current_name).locator(self.edit_trip_button_selector))
-        self.trip_form.save_changes(updated_name, destination, start_date, end_date)
+        self.trip_form.save_changes(
+            updated_name, destination, start_date, end_date, select_date
+        )
 
     def cancel_trip_edit(self, current_name: str) -> None:
         self.click(self.trip_card(current_name).locator(self.edit_trip_button_selector))
