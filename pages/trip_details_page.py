@@ -15,9 +15,9 @@ class TripDetailsPage(BasePage):
         self.form_dialog = page.locator("#form-modal")
         self.confirmation_dialog = page.locator("#confirm-modal")
         self.trip_details_content = page.locator("#trip-details-content")
-        self.trip_heading_locator = (
-            self.trip_details_content.get_by_role("heading").first
-        )
+        self.trip_heading_locator = self.trip_details_content.get_by_role(
+            "heading"
+        ).first
         self.trip_duration = self.trip_details_content.get_by_text(
             "Duration", exact=True
         ).locator("xpath=following-sibling::div[1]")
@@ -82,21 +82,22 @@ class TripDetailsPage(BasePage):
         self.trip_form.save_changes(updated_name, destination, start_date, end_date)
 
     def get_day_card(self, day_name: str) -> Locator:
-        return self.filter(self.day_cards_locator, day_name)
-
-    def get_day_count(self) -> int:
-        return self.count_elements(self.day_cards_locator)
+        # if several days have the same name, use the last one
+        return self.filter(self.day_cards_locator, day_name).last
 
     def get_activity_cards(self, day_name: str) -> Locator:
         return self.get_day_card(day_name).locator(self.activity_card_selector)
+
+    def get_activity_card(self, day_name: str, activity_name: str) -> Locator:
+        return self.filter(self.get_activity_cards(day_name), activity_name)
 
     def get_activity_count(self) -> int:
         return self.count_elements(
             self.day_cards_locator.locator(self.activity_card_selector)
         )
 
-    def get_activity_card(self, day_name: str, activity_name: str) -> Locator:
-        return self.filter(self.get_activity_cards(day_name), activity_name)
+    def get_day_count(self) -> int:
+        return self.count_elements(self.day_cards_locator)
 
     def get_activity_title(self, day_name: str) -> list[str]:
         return self.get_all_inner_texts(
@@ -106,12 +107,6 @@ class TripDetailsPage(BasePage):
     def fill_day_form(self, date: str, title: str) -> None:
         self.fill(self.date_field, date)
         self.fill(self.day_title_field, title)
-
-    def day_form_values(self) -> dict[str, str]:
-        return {
-            "date": self.date_field.input_value(),
-            "title": self.day_title_field.input_value(),
-        }
 
     def fill_activity_form(self, name: str, location: str, description: str) -> None:
         self.fill(self.activity_name_field, name)
@@ -139,7 +134,9 @@ class TripDetailsPage(BasePage):
     def add_activity(
         self, day_name: str, name: str, location: str, description: str
     ) -> None:
-        self.click(self.get_day_card(day_name).locator(self.add_activity_button_selector))
+        self.click(
+            self.get_day_card(day_name).locator(self.add_activity_button_selector)
+        )
         self.fill_activity_form(name, location, description)
         self.click(self.add_activity_submit_button)
 

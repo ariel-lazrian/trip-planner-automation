@@ -1,6 +1,6 @@
 import allure
 import pytest
-from playwright.sync_api import expect
+from playwright.sync_api import Page, expect
 
 from messages import ERROR_MESSAGES, SUCCESS_MESSAGES, SuccessKey
 from pages.all_pages import AllPages
@@ -92,3 +92,38 @@ class TestCreateTripRequiredFields:
         )
         expect(error_message).to_be_visible()
         expect(error_message).to_have_text(ERROR_MESSAGES[case["error_message_key"]])
+
+
+@allure.feature("Trip editing")
+class TestEditTrip:
+    def test_edit_trip_created_via_api(
+        self, browser_session: Page, api_trip: dict, all_pages: AllPages
+    ) -> None:
+        browser_session.reload(wait_until="domcontentloaded")
+
+        updated_name = f"{api_trip['name']} edited"
+        updated_destination = "Spain"
+        all_pages.trip_planner_page.edit_trip(
+            current_name=api_trip["name"],
+            updated_name=updated_name,
+            destination=updated_destination,
+            start_date=api_trip["start_date"],
+            end_date=api_trip["end_date"],
+        )
+
+        expect(all_pages.notification_page.notification).to_be_visible()
+        expect(all_pages.notification_page.notification_text).to_have_text(
+            SUCCESS_MESSAGES[SuccessKey.TRIP_UPDATED]
+        )
+
+        planner = all_pages.trip_planner_page
+        edited_card = planner.trip_card(updated_name).last
+        expect(planner.trip_card_name(updated_name).last).to_have_text(updated_name)
+        expect(edited_card).to_contain_text(updated_destination)
+        expect(edited_card).to_contain_text(
+            format_date_range(api_trip["start_date"], api_trip["end_date"])
+        )
+        duration_days = calculate_trip_duration(
+            api_trip["start_date"], api_trip["end_date"]
+        )
+        expect(edited_card).to_contain_text(f"{duration_days} days")

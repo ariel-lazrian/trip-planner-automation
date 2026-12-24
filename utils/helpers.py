@@ -2,13 +2,14 @@ from datetime import date, datetime
 
 
 
+def format_date(iso_date: str) -> str:
+    """'2027-06-15' -> 'Jun 15, 2027' (the date text shown on cards)."""
+    d = date.fromisoformat(iso_date)
+    return f"{d.strftime('%b')} {d.day}, {d.year}"
+
+
 def format_date_range(start_date: str, end_date: str) -> str:
-    start = date.fromisoformat(start_date)
-    end = date.fromisoformat(end_date)
-    return (
-        f"{start.strftime('%b')} {start.day}, {start.year} — "
-        f"{end.strftime('%b')} {end.day}, {end.year}"
-    )
+    return f"{format_date(start_date)} — {format_date(end_date)}"
 
 
 def format_calendar_month(iso_date: str) -> str:
