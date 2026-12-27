@@ -1,0 +1,804 @@
+{
+  "role": "body",
+  "name": "Trip Planner",
+  "children": [
+    {
+      "role": "div",
+      "duplicateCount": 51
+    },
+    {
+      "role": "header",
+      "name": "Trip Planner",
+      "children": [
+        {
+          "role": "div",
+          "name": "Trip Planner",
+          "children": [
+            {
+              "role": "div",
+              "name": "Trip Planner",
+              "children": [
+                {
+                  "role": "svg",
+                  "children": [
+                    {
+                      "role": "path",
+                      "duplicateCount": 10
+                    }
+                  ],
+                  "duplicateCount": 10
+                },
+                {
+                  "role": "h1",
+                  "name": "Trip Planner"
+                },
+                {
+                  "role": "span",
+                  "name": "v2"
+                }
+              ],
+              "duplicateCount": 2
+            },
+            {
+              "role": "div",
+              "name": "Login",
+              "children": [
+                {
+                  "role": "div",
+                  "children": [
+                    {
+                      "role": "span",
+                      "name": "Bob Johnson"
+                    },
+                    {
+                      "role": "button",
+                      "duplicateCount": 6
+                    },
+                    {
+                      "role": "button",
+                      "duplicateCount": 6
+                    }
+                  ],
+                  "duplicateCount": 51
+                },
+                {
+                  "role": "div",
+                  "name": "Login",
+                  "children": [
+                    {
+                      "role": "button",
+                      "name": "Login"
+                    },
+                    {
+                      "role": "button",
+                      "name": "Register"
+                    }
+                  ],
+                  "duplicateCount": 2
+                }
+              ],
+              "duplicateCount": 2
+            }
+          ],
+          "duplicateCount": 2
+        }
+      ]
+    },
+    {
+      "role": "main",
+      "name": "Welcome Back",
+      "children": [
+        {
+          "role": "div",
+          "name": "Welcome Back",
+          "children": [
+            {
+              "role": "div",
+              "name": "Welcome Back",
+              "children": [
+                {
+                  "role": "div",
+                  "name": "Welcome Back",
+                  "children": [
+                    {
+                      "role": "div",
+                      "name": "Welcome Back",
+                      "children": [
+                        {
+                          "role": "div",
+                          "children": [
+                            {
+                              "role": "svg",
+                              "children": [
+                                {
+                                  "role": "path",
+                                  "duplicateCount": 10
+                                }
+                              ],
+                              "duplicateCount": 10
+                            }
+                          ],
+                          "duplicateCount": 51
+                        },
+                        {
+                          "role": "h2",
+                          "name": "Welcome Back"
+                        },
+                        {
+                          "role": "p",
+                          "name": "Sign in to manage your trips"
+                        }
+                      ],
+                      "duplicateCount": 4
+                    },
+                    {
+                      "role": "form",
+                      "name": "Email",
+                      "children": [
+                        {
+                          "role": "div",
+                          "name": "Email",
+                          "children": [
+                            {
+                              "role": "div",
+                              "name": "Email",
+                              "children": [
+                                {
+                                  "role": "label",
+                                  "name": "Email"
+                                },
+                                {
+                                  "role": "input",
+                                  "name": "you@example.com",
+                                  "duplicateCount": 2
+                                },
+                                {
+                                  "role": "div",
+                                  "duplicateCount": 51
+                                }
+                              ],
+                              "duplicateCount": 2
+                            },
+                            {
+                              "role": "div",
+                              "name": "Password",
+                              "children": [
+                                {
+                                  "role": "label",
+                                  "name": "Password"
+                                },
+                                {
+                                  "role": "input",
+                                  "name": "••••••••"
+                                },
+                                {
+                                  "role": "div",
+                                  "duplicateCount": 51
+                                }
+                              ]
+                            }
+                          ],
+                          "duplicateCount": 2
+                        },
+                        {
+                          "role": "div",
+                          "duplicateCount": 51
+                        },
+                        {
+                          "role": "div",
+                          "name": "Sign In",
+                          "children": [
+                            {
+                              "role": "button",
+                              "name": "Sign In"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "role": "div",
+                      "name": "Don't have an account? Create one",
+                      "children": [
+                        {
+                          "role": "button",
+                          "name": "Create one"
+                        }
+                      ]
+                    },
+                    {
+                      "role": "div",
+                      "name": "Demo Accounts:",
+                      "children": [
+                        {
+                          "role": "p",
+                          "name": "Demo Accounts:"
+                        },
+                        {
+                          "role": "p",
+                          "name": "alice@example.com / Password123!",
+                          "children": [
+                            {
+                              "role": "span",
+                              "name": "alice@example.com"
+                            }
+                          ]
+                        },
+                        {
+                          "role": "p",
+                          "name": "bob@example.com / Password123!",
+                          "children": [
+                            {
+                              "role": "span",
+                              "name": "bob@example.com"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "duplicateCount": 4
+                }
+              ],
+              "duplicateCount": 4
+            }
+          ],
+          "duplicateCount": 4
+        },
+        {
+          "role": "div",
+          "children": [
+            {
+              "role": "div",
+              "children": [
+                {
+                  "role": "div",
+                  "children": [
+                    {
+                      "role": "div",
+                      "children": [
+                        {
+                          "role": "div",
+                          "children": [
+                            {
+                              "role": "svg",
+                              "children": [
+                                {
+                                  "role": "path",
+                                  "duplicateCount": 10
+                                }
+                              ],
+                              "duplicateCount": 10
+                            }
+                          ],
+                          "duplicateCount": 51
+                        },
+                        {
+                          "role": "h2",
+                          "name": "Create Account"
+                        },
+                        {
+                          "role": "p",
+                          "name": "Start planning your adventures"
+                        }
+                      ],
+                      "duplicateCount": 51
+                    },
+                    {
+                      "role": "form",
+                      "children": [
+                        {
+                          "role": "div",
+                          "children": [
+                            {
+                              "role": "div",
+                              "children": [
+                                {
+                                  "role": "label",
+                                  "name": "Full Name *",
+                                  "children": [
+                                    {
+                                      "role": "span",
+                                      "name": "*",
+                                      "duplicateCount": 8
+                                    }
+                                  ]
+                                },
+                                {
+                                  "role": "input",
+                                  "name": "Jane Doe"
+                                },
+                                {
+                                  "role": "div",
+                                  "duplicateCount": 51
+                                }
+                              ],
+                              "duplicateCount": 51
+                            },
+                            {
+                              "role": "div",
+                              "children": [
+                                {
+                                  "role": "label",
+                                  "name": "Email *",
+                                  "children": [
+                                    {
+                                      "role": "span",
+                                      "name": "*",
+                                      "duplicateCount": 8
+                                    }
+                                  ]
+                                },
+                                {
+                                  "role": "input",
+                                  "name": "you@example.com",
+                                  "duplicateCount": 2
+                                },
+                                {
+                                  "role": "div",
+                                  "duplicateCount": 51
+                                }
+                              ],
+                              "duplicateCount": 51
+                            },
+                            {
+                              "role": "div",
+                              "children": [
+                                {
+                                  "role": "label",
+                                  "name": "Password *",
+                                  "children": [
+                                    {
+                                      "role": "span",
+                                      "name": "*",
+                                      "duplicateCount": 8
+                                    }
+                                  ]
+                                },
+                                {
+                                  "role": "input",
+                                  "name": "Min 6 characters"
+                                },
+                                {
+                                  "role": "div",
+                                  "duplicateCount": 51
+                                }
+                              ],
+                              "duplicateCount": 51
+                            },
+                            {
+                              "role": "div",
+                              "children": [
+                                {
+                                  "role": "label",
+                                  "name": "Confirm Password *",
+                                  "children": [
+                                    {
+                                      "role": "span",
+                                      "name": "*",
+                                      "duplicateCount": 8
+                                    }
+                                  ]
+                                },
+                                {
+                                  "role": "input",
+                                  "name": "Repeat your password"
+                                },
+                                {
+                                  "role": "div",
+                                  "duplicateCount": 51
+                                }
+                              ],
+                              "duplicateCount": 51
+                            }
+                          ],
+                          "duplicateCount": 51
+                        },
+                        {
+                          "role": "div",
+                          "duplicateCount": 51
+                        },
+                        {
+                          "role": "div",
+                          "children": [
+                            {
+                              "role": "button",
+                              "duplicateCount": 6
+                            }
+                          ],
+                          "duplicateCount": 51
+                        }
+                      ],
+                      "duplicateCount": 2
+                    },
+                    {
+                      "role": "div",
+                      "children": [
+                        {
+                          "role": "button",
+                          "name": "Sign in"
+                        }
+                      ],
+                      "duplicateCount": 51
+                    }
+                  ],
+                  "duplicateCount": 51
+                }
+              ],
+              "duplicateCount": 51
+            }
+          ],
+          "duplicateCount": 51
+        },
+        {
+          "role": "div",
+          "children": [
+            {
+              "role": "div",
+              "children": [
+                {
+                  "role": "div",
+                  "children": [
+                    {
+                      "role": "h2",
+                      "name": "My Trips"
+                    },
+                    {
+                      "role": "p",
+                      "name": "1 trip planned"
+                    }
+                  ],
+                  "duplicateCount": 51
+                },
+                {
+                  "role": "button",
+                  "children": [
+                    {
+                      "role": "svg",
+                      "children": [
+                        {
+                          "role": "path",
+                          "duplicateCount": 10
+                        }
+                      ],
+                      "duplicateCount": 10
+                    }
+                  ],
+                  "duplicateCount": 6
+                }
+              ],
+              "duplicateCount": 51
+            },
+            {
+              "role": "div",
+              "children": [
+                {
+                  "role": "div",
+                  "children": [
+                    {
+                      "role": "div",
+                      "children": [
+                        {
+                          "role": "span"
+                        },
+                        {
+                          "role": "div",
+                          "children": [
+                            {
+                              "role": "div",
+                              "name": "Japan"
+                            }
+                          ],
+                          "duplicateCount": 51
+                        }
+                      ],
+                      "duplicateCount": 51
+                    },
+                    {
+                      "role": "div",
+                      "children": [
+                        {
+                          "role": "h3",
+                          "name": "Tokyo Discovery"
+                        },
+                        {
+                          "role": "div",
+                          "children": [
+                            {
+                              "role": "svg",
+                              "children": [
+                                {
+                                  "role": "path",
+                                  "duplicateCount": 10
+                                }
+                              ],
+                              "duplicateCount": 10
+                            },
+                            {
+                              "role": "span",
+                              "name": "Nov 15, 2026 — Nov 22, 2026"
+                            }
+                          ],
+                          "duplicateCount": 51
+                        },
+                        {
+                          "role": "div",
+                          "children": [
+                            {
+                              "role": "span",
+                              "name": "8 days",
+                              "children": [
+                                {
+                                  "role": "svg",
+                                  "children": [
+                                    {
+                                      "role": "path",
+                                      "duplicateCount": 10
+                                    }
+                                  ],
+                                  "duplicateCount": 10
+                                }
+                              ]
+                            },
+                            {
+                              "role": "span",
+                              "name": "49 activities",
+                              "children": [
+                                {
+                                  "role": "svg",
+                                  "children": [
+                                    {
+                                      "role": "path",
+                                      "duplicateCount": 10
+                                    }
+                                  ],
+                                  "duplicateCount": 10
+                                }
+                              ]
+                            }
+                          ],
+                          "duplicateCount": 51
+                        },
+                        {
+                          "role": "div",
+                          "children": [
+                            {
+                              "role": "button",
+                              "duplicateCount": 6
+                            },
+                            {
+                              "role": "button",
+                              "name": "Edit",
+                              "children": [
+                                {
+                                  "role": "svg",
+                                  "children": [
+                                    {
+                                      "role": "path",
+                                      "duplicateCount": 10
+                                    }
+                                  ],
+                                  "duplicateCount": 10
+                                }
+                              ]
+                            },
+                            {
+                              "role": "button",
+                              "name": "Delete",
+                              "children": [
+                                {
+                                  "role": "svg",
+                                  "children": [
+                                    {
+                                      "role": "path",
+                                      "duplicateCount": 10
+                                    }
+                                  ],
+                                  "duplicateCount": 10
+                                }
+                              ]
+                            }
+                          ],
+                          "duplicateCount": 51
+                        }
+                      ],
+                      "duplicateCount": 51
+                    }
+                  ],
+                  "duplicateCount": 51
+                }
+              ],
+              "duplicateCount": 51
+            }
+          ],
+          "duplicateCount": 51
+        },
+        {
+          "role": "div",
+          "children": [
+            {
+              "role": "div",
+              "children": [
+                {
+                  "role": "button",
+                  "children": [
+                    {
+                      "role": "svg",
+                      "children": [
+                        {
+                          "role": "path",
+                          "duplicateCount": 10
+                        }
+                      ],
+                      "duplicateCount": 10
+                    }
+                  ],
+                  "duplicateCount": 6
+                }
+              ],
+              "duplicateCount": 51
+            },
+            {
+              "role": "div",
+              "children": [
+                {
+                  "role": "h2",
+                  "name": "Create New Trip"
+                },
+                {
+                  "role": "form",
+                  "children": [
+                    {
+                      "role": "div",
+                      "children": [
+                        {
+                          "role": "div",
+                          "children": [
+                            {
+                              "role": "label",
+                              "name": "Trip Name *",
+                              "children": [
+                                {
+                                  "role": "span",
+                                  "name": "*",
+                                  "duplicateCount": 8
+                                }
+                              ]
+                            },
+                            {
+                              "role": "input",
+                              "name": "e.g. Summer Europe Tour"
+                            },
+                            {
+                              "role": "div",
+                              "duplicateCount": 51
+                            }
+                          ],
+                          "duplicateCount": 51
+                        },
+                        {
+                          "role": "div",
+                          "children": [
+                            {
+                              "role": "label",
+                              "name": "Destination *",
+                              "children": [
+                                {
+                                  "role": "span",
+                                  "name": "*",
+                                  "duplicateCount": 8
+                                }
+                              ]
+                            },
+                            {
+                              "role": "input",
+                              "name": "e.g. France, Italy, Spain"
+                            },
+                            {
+                              "role": "div",
+                              "duplicateCount": 51
+                            }
+                          ],
+                          "duplicateCount": 51
+                        },
+                        {
+                          "role": "div",
+                          "children": [
+                            {
+                              "role": "div",
+                              "children": [
+                                {
+                                  "role": "label",
+                                  "name": "Start Date *",
+                                  "children": [
+                                    {
+                                      "role": "span",
+                                      "name": "*",
+                                      "duplicateCount": 8
+                                    }
+                                  ]
+                                },
+                                {
+                                  "role": "input",
+                                  "duplicateCount": 2
+                                },
+                                {
+                                  "role": "div",
+                                  "duplicateCount": 51
+                                }
+                              ],
+                              "duplicateCount": 51
+                            },
+                            {
+                              "role": "div",
+                              "children": [
+                                {
+                                  "role": "label",
+                                  "name": "End Date *",
+                                  "children": [
+                                    {
+                                      "role": "span",
+                                      "name": "*",
+                                      "duplicateCount": 8
+                                    }
+                                  ]
+                                },
+                                {
+                                  "role": "input",
+                                  "duplicateCount": 2
+                                },
+                                {
+                                  "role": "div",
+                                  "duplicateCount": 51
+                                }
+                              ],
+                              "duplicateCount": 51
+                            }
+                          ],
+                          "duplicateCount": 51
+                        }
+                      ],
+                      "duplicateCount": 51
+                    },
+                    {
+                      "role": "div",
+                      "duplicateCount": 51
+                    },
+                    {
+                      "role": "div",
+                      "children": [
+                        {
+                          "role": "button",
+                          "name": "Cancel"
+                        },
+                        {
+                          "role": "button",
+                          "name": "Create Trip"
+                        }
+                      ],
+                      "duplicateCount": 51
+                    }
+                  ],
+                  "duplicateCount": 2
+                }
+              ],
+              "duplicateCount": 51
+            }
+          ],
+          "duplicateCount": 51
+        },
+        {
+          "role": "div",
+          "duplicateCount": 51
+        }
+      ]
+    },
+    {
+      "role": "div",
+      "duplicateCount": 51
+    },
+    {
+      "role": "script"
+    }
+  ]
+}

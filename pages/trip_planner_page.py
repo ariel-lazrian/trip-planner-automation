@@ -64,9 +64,6 @@ class TripPlannerPage(BasePage):
             name, destination, start_date, end_date, select_date
         )
 
-
-        
-
     def cancel_trip_creation(self) -> None:
         self.click(self.create_trip_button)
         self.click(self.cancel_trip_form_button)

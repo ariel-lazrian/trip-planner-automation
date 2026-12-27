@@ -1,6 +1,6 @@
 from typing import TypedDict
 
-from messages import ErrorKey
+from messages import TripErrorKey
 
 
 class TripData(TypedDict):
@@ -34,7 +34,7 @@ LEAP_DAY_TRIP_CREATION_DATA: TripData = {
 NEGATIVE_TRIP_CREATION_CASES: list[dict] = [
     {
         "field_name": "name",
-        "error_message_key": ErrorKey.TRIP_NAME_REQUIRED,
+        "error_message_key": TripErrorKey.TRIP_NAME_REQUIRED,
         "trip_data": {
             "name": "",
             "destination": "Portugal",
@@ -44,7 +44,7 @@ NEGATIVE_TRIP_CREATION_CASES: list[dict] = [
     },
     {
         "field_name": "name",
-        "error_message_key": ErrorKey.TRIP_NAME_REQUIRED,
+        "error_message_key": TripErrorKey.TRIP_NAME_REQUIRED,
         "trip_data": {
             "name": " ",
             "destination": "Portugal",
@@ -54,7 +54,7 @@ NEGATIVE_TRIP_CREATION_CASES: list[dict] = [
     },
     {
         "field_name": "destination",
-        "error_message_key": ErrorKey.DESTINATION_REQUIRED,
+        "error_message_key": TripErrorKey.DESTINATION_REQUIRED,
         "trip_data": {
             "name": "Portugal Summer Trip",
             "destination": "",
@@ -64,7 +64,7 @@ NEGATIVE_TRIP_CREATION_CASES: list[dict] = [
     },
     {
         "field_name": "destination",
-        "error_message_key": ErrorKey.DESTINATION_REQUIRED,
+        "error_message_key": TripErrorKey.DESTINATION_REQUIRED,
         "trip_data": {
             "name": "Portugal Spring Trip",
             "destination": " ",
@@ -74,7 +74,7 @@ NEGATIVE_TRIP_CREATION_CASES: list[dict] = [
     },
     {
         "field_name": "start_date",
-        "error_message_key": ErrorKey.START_DATE_REQUIRED,
+        "error_message_key": TripErrorKey.START_DATE_REQUIRED,
         "trip_data": {
             "name": "Lisbon Weekend",
             "destination": "Portugal",
@@ -84,7 +84,7 @@ NEGATIVE_TRIP_CREATION_CASES: list[dict] = [
     },
     {
         "field_name": "end_date",
-        "error_message_key": ErrorKey.END_DATE_REQUIRED,
+        "error_message_key": TripErrorKey.END_DATE_REQUIRED,
         "trip_data": {
             "name": "Portugal Beach Trip",
             "destination": "Portugal",
@@ -94,7 +94,7 @@ NEGATIVE_TRIP_CREATION_CASES: list[dict] = [
     },
     # {
     #     "field_name": "start_date",
-    #     "error_message_key": ErrorKey.START_DATE_REQUIRED,
+    #     "error_message_key": TripErrorKey.START_DATE_REQUIRED,
     #     "trip_data": {
     #         "name": "Porto City Trip",
     #         "destination": "Portugal",
@@ -104,7 +104,7 @@ NEGATIVE_TRIP_CREATION_CASES: list[dict] = [
     # },
     # {
     #     "field_name": "end_date",
-    #     "error_message_key": ErrorKey.END_DATE_REQUIRED,
+    #     "error_message_key": TripErrorKey.END_DATE_REQUIRED,
     #     "trip_data": {
     #         "name": "Algarve Coast Trip",
     #         "destination": "Portugal",
@@ -114,7 +114,7 @@ NEGATIVE_TRIP_CREATION_CASES: list[dict] = [
     # },
     {
         "field_name": "start_date",
-        "error_message_key": ErrorKey.START_DATE_REQUIRED,
+        "error_message_key": TripErrorKey.START_DATE_REQUIRED,
         "trip_data": {
             "name": "Madeira Island Trip",
             "destination": "Portugal",
@@ -124,7 +124,7 @@ NEGATIVE_TRIP_CREATION_CASES: list[dict] = [
     },
     {
         "field_name": "end_date",
-        "error_message_key": ErrorKey.END_DATE_REQUIRED,
+        "error_message_key": TripErrorKey.END_DATE_REQUIRED,
         "trip_data": {
             "name": "Lisbon History Trip",
             "destination": "Portugal",
@@ -134,7 +134,7 @@ NEGATIVE_TRIP_CREATION_CASES: list[dict] = [
     },
     {
         "field_name": "end_date",
-        "error_message_key": ErrorKey.START_DATE_AFTER_END_DATE,
+        "error_message_key": TripErrorKey.START_DATE_AFTER_END_DATE,
         "trip_data": {
             "name": "Porto Date Order Trip",
             "destination": "Portugal",
@@ -144,7 +144,7 @@ NEGATIVE_TRIP_CREATION_CASES: list[dict] = [
     },
     {
         "field_name": "start_date",
-        "error_message_key": ErrorKey.START_DATE_IN_PAST,
+        "error_message_key": TripErrorKey.START_DATE_IN_PAST,
         "trip_data": {
             "name": "Past Start Date Trip",
             "destination": "Portugal",
@@ -154,7 +154,7 @@ NEGATIVE_TRIP_CREATION_CASES: list[dict] = [
     },
     {
         "field_name": "end_date",
-        "error_message_key": ErrorKey.END_DATE_TOO_FAR_IN_FUTURE,
+        "error_message_key": TripErrorKey.END_DATE_TOO_FAR_IN_FUTURE,
         "trip_data": {
             "name": "Distant Future Trip",
             "destination": "Portugal",

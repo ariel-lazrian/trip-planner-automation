@@ -2,7 +2,7 @@ import allure
 import pytest
 from playwright.sync_api import Page, expect
 
-from messages import ERROR_MESSAGES, SUCCESS_MESSAGES, SuccessKey
+from messages import TRIP_ERROR_MESSAGES, TRIP_SUCCESS_MESSAGES, TripSuccessKey
 from pages.all_pages import AllPages
 from pages.trip_planner_page import TripPlannerPage
 from utils.helpers import calculate_trip_duration, format_date_range
@@ -33,7 +33,7 @@ class TestCreateTripRequiredFields:
         # check first because the notification disappears after a few seconds
         expect(all_pages.notification_page.notification).to_be_visible()
         expect(all_pages.notification_page.notification_text).to_have_text(
-            SUCCESS_MESSAGES[SuccessKey.TRIP_CREATED]
+            TRIP_SUCCESS_MESSAGES[TripSuccessKey.TRIP_CREATED]
         )
 
         # after creation the app opens the trip details page
@@ -58,7 +58,7 @@ class TestCreateTripRequiredFields:
         planner = all_pages.trip_planner_page
         trips_before = planner.get_trip_count()
 
-        planner.create_trip(**trip_data, select_date=True)
+        planner.create_trip(**trip_data, select_date=False)
         all_pages.trip_details_page.back_to_trips()
 
         expect(planner.my_trips_heading).to_be_visible()
@@ -91,15 +91,17 @@ class TestCreateTripRequiredFields:
             case["field_name"]
         )
         expect(error_message).to_be_visible()
-        expect(error_message).to_have_text(ERROR_MESSAGES[case["error_message_key"]])
+        expect(error_message).to_have_text(
+            TRIP_ERROR_MESSAGES[case["error_message_key"]]
+        )
 
 
 @allure.feature("Trip editing")
 class TestEditTrip:
     def test_edit_trip_created_via_api(
-        self, browser_session: Page, api_trip: dict, all_pages: AllPages
+        self, page: Page, api_trip: dict, all_pages: AllPages
     ) -> None:
-        browser_session.reload(wait_until="domcontentloaded")
+        page.reload(wait_until="domcontentloaded")
 
         updated_name = f"{api_trip['name']} edited"
         updated_destination = "Spain"
@@ -113,7 +115,7 @@ class TestEditTrip:
 
         expect(all_pages.notification_page.notification).to_be_visible()
         expect(all_pages.notification_page.notification_text).to_have_text(
-            SUCCESS_MESSAGES[SuccessKey.TRIP_UPDATED]
+            TRIP_SUCCESS_MESSAGES[TripSuccessKey.TRIP_UPDATED]
         )
 
         planner = all_pages.trip_planner_page

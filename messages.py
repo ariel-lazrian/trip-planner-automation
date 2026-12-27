@@ -5,11 +5,19 @@ from enum import StrEnum
 # each key is defined once in its enum; the dict maps it to the app's text
 
 
-class SuccessKey(StrEnum):
+class DataSuccessKey(StrEnum):
+    DATA_RESET = "data_reset"
+
+
+DATA_SUCCESS_MESSAGES = {
+    DataSuccessKey.DATA_RESET: "Data reset successfully",
+}
+
+
+class TripSuccessKey(StrEnum):
     TRIP_CREATED = "trip_created"
     TRIP_UPDATED = "trip_updated"
     TRIP_DELETED = "trip_deleted"
-    DATA_RESET = "data_reset"
     DAY_ADDED = "day_added"
     DAY_UPDATED = "day_updated"
     DAY_DELETED = "day_deleted"
@@ -18,23 +26,29 @@ class SuccessKey(StrEnum):
     ACTIVITY_DELETED = "activity_deleted"
 
 
-SUCCESS_MESSAGES = {
-    SuccessKey.TRIP_CREATED: "Trip created successfully",
-    SuccessKey.TRIP_UPDATED: "Trip updated successfully",
-    SuccessKey.TRIP_DELETED: "Trip deleted successfully",
-    SuccessKey.DATA_RESET: "Data reset successfully",
-    SuccessKey.DAY_ADDED: "Day added successfully",
-    SuccessKey.DAY_UPDATED: "Day updated successfully",
-    SuccessKey.DAY_DELETED: "Day deleted successfully",
-    SuccessKey.ACTIVITY_ADDED: "Activity added successfully",
-    SuccessKey.ACTIVITY_UPDATED: "Activity updated successfully",
-    SuccessKey.ACTIVITY_DELETED: "Activity deleted successfully",
+TRIP_SUCCESS_MESSAGES = {
+    TripSuccessKey.TRIP_CREATED: "Trip created successfully",
+    TripSuccessKey.TRIP_UPDATED: "Trip updated successfully",
+    TripSuccessKey.TRIP_DELETED: "Trip deleted successfully",
+    TripSuccessKey.DAY_ADDED: "Day added successfully",
+    TripSuccessKey.DAY_UPDATED: "Day updated successfully",
+    TripSuccessKey.DAY_DELETED: "Day deleted successfully",
+    TripSuccessKey.ACTIVITY_ADDED: "Activity added successfully",
+    TripSuccessKey.ACTIVITY_UPDATED: "Activity updated successfully",
+    TripSuccessKey.ACTIVITY_DELETED: "Activity deleted successfully",
 }
 
 
-class ErrorKey(StrEnum):
-    REQUIRED_FIELD = "required_field"
-    DATA_FIELD = "data_field"
+class CommonErrorKey(StrEnum):
+    SAVE_FAILED = "save_failed"
+
+
+COMMON_ERROR_MESSAGES = {
+    CommonErrorKey.SAVE_FAILED: "Unable to save your changes. Please try again",
+}
+
+
+class TripErrorKey(StrEnum):
     TRIP_NAME_REQUIRED = "trip_name_required"
     DESTINATION_REQUIRED = "destination_required"
     START_DATE_REQUIRED = "start_date_required"
@@ -43,21 +57,51 @@ class ErrorKey(StrEnum):
     START_DATE_IN_PAST = "start_date_in_past"
     END_DATE_TOO_FAR_IN_FUTURE = "end_date_too_far_in_future"
     TRIP_NOT_FOUND = "trip_not_found"
-    SAVE_FAILED = "save_failed"
 
 
-ERROR_MESSAGES = {
-    ErrorKey.REQUIRED_FIELD: "This field is required",
-    ErrorKey.DATA_FIELD: "Data is required",
-    ErrorKey.TRIP_NAME_REQUIRED: "Trip name is required",
-    ErrorKey.DESTINATION_REQUIRED: "Destination is required",
-    ErrorKey.START_DATE_REQUIRED: "Start date is required",
-    ErrorKey.END_DATE_REQUIRED: "End date is required",
-    ErrorKey.START_DATE_AFTER_END_DATE: "End date cannot be earlier than start date",
-    ErrorKey.START_DATE_IN_PAST: "Start date cannot be in the past",
-    ErrorKey.END_DATE_TOO_FAR_IN_FUTURE: "End date cannot be more than 90 years in the future",
-    ErrorKey.TRIP_NOT_FOUND: "Trip not found",
-    ErrorKey.SAVE_FAILED: "Unable to save your changes. Please try again",
+TRIP_ERROR_MESSAGES = {
+    TripErrorKey.TRIP_NAME_REQUIRED: "Trip name is required",
+    TripErrorKey.DESTINATION_REQUIRED: "Destination is required",
+    TripErrorKey.START_DATE_REQUIRED: "Start date is required",
+    TripErrorKey.END_DATE_REQUIRED: "End date is required",
+    TripErrorKey.START_DATE_AFTER_END_DATE: "End date cannot be earlier than start date",
+    TripErrorKey.START_DATE_IN_PAST: "Start date cannot be in the past",
+    TripErrorKey.END_DATE_TOO_FAR_IN_FUTURE: "End date cannot be more than 90 years in the future",
+    TripErrorKey.TRIP_NOT_FOUND: "Trip not found",
+}
+
+
+class LoginErrorKey(StrEnum):
+    SESSION_EXPIRED = "session_expired"
+    EMAIL_REQUIRED = "email_required"
+    PASSWORD_REQUIRED = "password_required"
+
+
+LOGIN_ERROR_MESSAGES = {
+    LoginErrorKey.SESSION_EXPIRED: "Wrong Password or Email",
+    LoginErrorKey.EMAIL_REQUIRED: "Email is required",
+    LoginErrorKey.PASSWORD_REQUIRED: "Password is required",
+}
+
+
+class CreateAccountErrorKey(StrEnum):
+    FULL_NAME_REQUIRED = "full_name_required"
+    EMAIL_REQUIRED = "email_required"
+    INVALID_EMAIL = "invalid_email"
+    PASSWORD_REQUIRED = "password_required"
+    CONFIRM_PASSWORD_REQUIRED = "confirm_password_required"
+    PASSWORD_TOO_SHORT = "password_too_short"
+    PASSWORDS_DO_NOT_MATCH = "passwords_do_not_match"
+
+
+CREATE_ACCOUNT_ERROR_MESSAGES = {
+    CreateAccountErrorKey.FULL_NAME_REQUIRED: "Full name is required",
+    CreateAccountErrorKey.EMAIL_REQUIRED: "Email is required",
+    CreateAccountErrorKey.INVALID_EMAIL: "An email address must have an @-sign.",
+    CreateAccountErrorKey.PASSWORD_REQUIRED: "Password is required",
+    CreateAccountErrorKey.CONFIRM_PASSWORD_REQUIRED: "Please confirm your password",
+    CreateAccountErrorKey.PASSWORD_TOO_SHORT: "Password must be at least 6 characters",
+    CreateAccountErrorKey.PASSWORDS_DO_NOT_MATCH: "Passwords do not match",
 }
 
 
