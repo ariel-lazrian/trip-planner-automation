@@ -2,7 +2,13 @@ import allure
 import pytest
 from playwright.sync_api import Page, expect
 
-from messages import TRIP_ERROR_MESSAGES, TRIP_SUCCESS_MESSAGES, TripSuccessKey
+from messages import (
+    DATA_SUCCESS_MESSAGES,
+    TRIP_ERROR_MESSAGES,
+    TRIP_SUCCESS_MESSAGES,
+    DataSuccessKey,
+    TripSuccessKey,
+)
 from pages.all_pages import AllPages
 from pages.trip_planner_page import TripPlannerPage
 from utils.helpers import calculate_trip_duration, format_date_range
@@ -59,12 +65,14 @@ class TestCreateTripRequiredFields:
         trips_before = planner.get_trip_count()
 
         planner.create_trip(**trip_data, select_date=False)
-        all_pages.trip_details_page.back_to_trips()
-
-        expect(planner.my_trips_heading).to_be_visible()
+        details = all_pages.trip_details_page
+        expect(details.trip_heading()).to_have_text(trip_data["name"])
+        details.back_to_trips()
 
         expect(planner.trip_cards_locator).to_have_count(trips_before + 1)
+
         card = planner.trip_card(trip_data["name"]).last
+        expect(card).to_be_visible()
         expect(planner.trip_card_name(trip_data["name"]).last).to_have_text(
             trip_data["name"]
         )
@@ -129,3 +137,19 @@ class TestEditTrip:
             api_trip["start_date"], api_trip["end_date"]
         )
         expect(edited_card).to_contain_text(f"{duration_days} days")
+
+
+@allure.feature("Data reset")
+class TestResetData:
+    def test_reset_data(self, page: Page, api_trip: dict, all_pages: AllPages) -> None:
+        page.reload(wait_until="domcontentloaded")
+        planner = all_pages.trip_planner_page
+        expect(planner.trip_card(api_trip["name"])).to_be_visible()
+
+        planner.reset_sample_data()
+
+        expect(all_pages.notification_page.notification_text).to_have_text(
+            DATA_SUCCESS_MESSAGES[DataSuccessKey.DATA_RESET]
+        )
+        # in v2 a reset leaves the trips list empty
+        expect(planner.trip_cards_locator).to_have_count(0)

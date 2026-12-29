@@ -39,6 +39,21 @@ TRIP_SUCCESS_MESSAGES = {
 }
 
 
+class BudgetSuccessKey(StrEnum):
+    BUDGET_UPDATED = "budget_updated"
+    EXPENSE_ADDED = "expense_added"
+    EXPENSE_UPDATED = "expense_updated"
+    EXPENSE_DELETED = "expense_deleted"
+
+
+BUDGET_SUCCESS_MESSAGES = {
+    BudgetSuccessKey.BUDGET_UPDATED: "Budget updated successfully",
+    BudgetSuccessKey.EXPENSE_ADDED: "Expense added successfully",
+    BudgetSuccessKey.EXPENSE_UPDATED: "Expense updated successfully",
+    BudgetSuccessKey.EXPENSE_DELETED: "Expense deleted successfully",
+}
+
+
 class CommonErrorKey(StrEnum):
     SAVE_FAILED = "save_failed"
 

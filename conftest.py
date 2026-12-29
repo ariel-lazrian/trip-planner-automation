@@ -1,40 +1,63 @@
+import json
 from collections.abc import Generator
 from typing import Any
 from uuid import uuid4
 
 import pytest
-from playwright.sync_api import BrowserContext, Page, Playwright
+from playwright.sync_api import APIRequestContext, BrowserContext, Page, Playwright
 
-from config import USER_EMAIL, USER_PASSWORD
 from pages.all_pages import AllPages
+from pages.budget_section import BudgetSection
 from pages.create_account import CreateAccountPage
+from pages.expenses_section import ExpensesSection
 from pages.trip_details_page import TripDetailsPage
 from pages.login import LoginPage
 from pages.trip_planner_page import TripPlannerPage
 from test_data.activity import API_ACTIVITY_DATA
+from test_data.expense import API_EXPENSE_DATA
 from test_data.trip_creation import VALID_TRIP_CREATION_DATA
 from test_data.trip_day import API_DAY_DATA
 
 BASE_URL = "http://localhost:8000"
 
 
-@pytest.fixture(scope="session")
+def register_user(api: APIRequestContext) -> dict[str, str]:
+    """Create a new account through the API."""
+    user = {
+        "full_name": "API User",
+        "email": f"user-{uuid4().hex}@example.com",
+        "password": "Password123!",
+        "password_confirmation": "Password123!",
+    }
+    response = api.post(f"{BASE_URL}/api/auth/register", data=user)
+    assert response.status == 201, (
+        f"API registration failed with {response.status}: {response.text()}"
+    )
+    return user
+
+
+@pytest.fixture
 def auth_state(playwright: Playwright) -> dict[str, Any]:
-    """Log in once per run through the API and reuse the token."""
-    api = playwright.request.new_context(base_url=BASE_URL)
+    """Every logged-in test gets its own new account."""
+    api = playwright.request.new_context()
+    user = register_user(api)
     response = api.post(
-        "/api/auth/login",
-        data={"email": USER_EMAIL, "password": USER_PASSWORD},
+        f"{BASE_URL}/api/auth/login",
+        data={"email": user["email"], "password": user["password"]},
     )
     assert response.ok, f"API login failed with {response.status}: {response.text()}"
-    token = response.json()["access_token"]
+    body = response.json()
     api.dispose()
+    # the app needs both: the token to call the API, the user to show the header
     return {
         "cookies": [],
         "origins": [
             {
                 "origin": BASE_URL,
-                "localStorage": [{"name": "trip_planner_token", "value": token}],
+                "localStorage": [
+                    {"name": "trip_planner_token", "value": body["access_token"]},
+                    {"name": "trip_planner_user", "value": json.dumps(body["user"])},
+                ],
             }
         ],
     }
@@ -87,19 +110,7 @@ def create_account_page(page: Page) -> CreateAccountPage:
 @pytest.fixture
 def registered_user(page: Page) -> dict[str, str]:
     """Register a new account through the API so a test can sign in with it."""
-    user = {
-        "full_name": "API User",
-        "email": f"user-{uuid4().hex}@example.com",
-        "password": "Password123!",
-        "password_confirmation": "Password123!",
-    }
-    response = page.context.request.post(
-        f"{BASE_URL}/api/auth/register", data=user
-    )
-    assert response.status == 201, (
-        f"API registration failed with {response.status}: {response.text()}"
-    )
-    return user
+    return register_user(page.context.request)
 
 
 @pytest.fixture
@@ -133,7 +144,8 @@ def api_trip(
     cleanup_response = api_request.delete(
         f"{BASE_URL}/api/trips/{trip['id']}", headers=api_headers
     )
-    assert cleanup_response.status == 204, (
+    # 404 means the test already removed the trip, for example by resetting the data
+    assert cleanup_response.status in (204, 404), (
         f"API trip cleanup failed with {cleanup_response.status}: "
         f"{cleanup_response.text()}"
     )
@@ -155,19 +167,20 @@ def api_day(
         f"API trip-day creation failed with {day_response.status}: "
         f"{day_response.text()}"
     )
-    return {"trip": api_trip, "day": day_response.json()}
+    return day_response.json()
 
 
 @pytest.fixture
 def api_activity(
     page: Page,
     api_headers: dict[str, str],
+    api_trip: dict[str, Any],
     api_day: dict[str, Any],
 ) -> dict[str, Any]:
     api_request = page.context.request
     activity_response = api_request.post(
-        f"{BASE_URL}/api/trips/{api_day['trip']['id']}"
-        f"/days/{api_day['day']['id']}/activities",
+        f"{BASE_URL}/api/trips/{api_trip['id']}"
+        f"/days/{api_day['id']}/activities",
         data=API_ACTIVITY_DATA,
         headers=api_headers,
     )
@@ -175,4 +188,31 @@ def api_activity(
         f"API activity creation failed with {activity_response.status}: "
         f"{activity_response.text()}"
     )
-    return {**api_day, "activity": activity_response.json()}
+    return activity_response.json()
+
+
+@pytest.fixture
+def budget_section(page: Page) -> BudgetSection:
+    return BudgetSection(page)
+
+
+@pytest.fixture
+def expenses_section(page: Page) -> ExpensesSection:
+    return ExpensesSection(page)
+
+
+@pytest.fixture
+def api_expense(
+    page: Page,
+    api_headers: dict[str, str],
+    api_trip: dict[str, Any],
+) -> dict[str, Any]:
+    response = page.context.request.post(
+        f"{BASE_URL}/api/trips/{api_trip['id']}/expenses",
+        data=API_EXPENSE_DATA,
+        headers=api_headers,
+    )
+    assert response.status == 201, (
+        f"API expense creation failed with {response.status}: {response.text()}"
+    )
+    return response.json()

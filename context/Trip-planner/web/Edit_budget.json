@@ -1,0 +1,121 @@
+{
+  "role": "div",
+  "name": "Edit Budget",
+  "children": [
+    {
+      "role": "div",
+      "name": "Edit Budget",
+      "children": [
+        {
+          "role": "div",
+          "name": "Edit Budget",
+          "children": [
+            {
+              "role": "h3",
+              "name": "Edit Budget"
+            }
+          ],
+          "duplicateCount": 3
+        },
+        {
+          "role": "form",
+          "name": "Budget Amount *",
+          "children": [
+            {
+              "role": "div",
+              "name": "Budget Amount *",
+              "children": [
+                {
+                  "role": "label",
+                  "name": "Budget Amount *",
+                  "children": [
+                    {
+                      "role": "span",
+                      "name": "*",
+                      "duplicateCount": 2
+                    }
+                  ]
+                },
+                {
+                  "role": "input",
+                  "name": "e.g. 2000"
+                },
+                {
+                  "role": "div",
+                  "name": "Budget Amount is required"
+                }
+              ]
+            },
+            {
+              "role": "div",
+              "name": "Currency *",
+              "children": [
+                {
+                  "role": "label",
+                  "name": "Currency *",
+                  "children": [
+                    {
+                      "role": "span",
+                      "name": "*",
+                      "duplicateCount": 2
+                    }
+                  ]
+                },
+                {
+                  "role": "select",
+                  "name": "USD",
+                  "children": [
+                    {
+                      "role": "option",
+                      "name": "USD"
+                    },
+                    {
+                      "role": "option",
+                      "name": "EUR"
+                    },
+                    {
+                      "role": "option",
+                      "name": "GBP"
+                    },
+                    {
+                      "role": "option",
+                      "name": "ILS"
+                    },
+                    {
+                      "role": "option",
+                      "name": "VND"
+                    },
+                    {
+                      "role": "option",
+                      "name": "THB"
+                    },
+                    {
+                      "role": "option",
+                      "name": "JPY"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "role": "div",
+          "name": "Cancel",
+          "children": [
+            {
+              "role": "button",
+              "name": "Cancel"
+            },
+            {
+              "role": "button",
+              "name": "Save Budget"
+            }
+          ]
+        }
+      ],
+      "duplicateCount": 3
+    }
+  ],
+  "duplicateCount": 3
+}

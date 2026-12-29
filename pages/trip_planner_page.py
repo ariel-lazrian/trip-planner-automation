@@ -11,7 +11,7 @@ class TripPlannerPage(BasePage):
         super().__init__(page)
         self.my_trips_heading = page.get_by_role("heading", name="My Trips", exact=True)
         self.create_trip_button = page.get_by_test_id("create-trip-btn")
-        self.trip_cards_locator = page.locator("#trips-grid > *")
+        self.trip_cards_locator = page.get_by_test_id("trip-card")
         self.view_trip_button_selector = '[data-testid="view-trip-btn"]'
         self.edit_trip_button_selector = '[data-testid="edit-trip-btn"]'
         self.delete_trip_button_selector = '[data-testid="delete-trip-btn"]'
@@ -43,7 +43,6 @@ class TripPlannerPage(BasePage):
         return self.trip_card(trip_name).get_by_test_id("trip-name")
 
     def get_trip_count(self) -> int:
-        
         return self.count_elements(self.trip_cards_locator)
 
     def view_trip_details(self, trip_name: str) -> str:

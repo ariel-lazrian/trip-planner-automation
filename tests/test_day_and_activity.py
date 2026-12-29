@@ -3,12 +3,8 @@ from playwright.sync_api import Page, expect
 
 from messages import TRIP_SUCCESS_MESSAGES, TripSuccessKey
 from pages.all_pages import AllPages
-from test_data.activity import (
-    API_ACTIVITY_DATA,
-    UI_ACTIVITY_DATA,
-    UPDATED_ACTIVITY_DATA,
-)
-from test_data.trip_day import API_DAY_DATA, UI_DAY_DATA, UPDATED_DAY_DATA
+from test_data.activity import UI_ACTIVITY_DATA, UPDATED_ACTIVITY_DATA
+from test_data.trip_day import UI_DAY_DATA, UPDATED_DAY_DATA
 from utils.helpers import format_date
 
 
@@ -31,13 +27,12 @@ class TestAddDayAndActivity:
         expect(day_card).to_contain_text(format_date(UI_DAY_DATA["date"]))
 
     def test_add_activity(
-        self, page: Page, api_day: dict, all_pages: AllPages
+        self, page: Page, api_trip: dict, api_day: dict, all_pages: AllPages
     ) -> None:
         page.reload(wait_until="domcontentloaded")
-        trip = api_day["trip"]
-        day_title = api_day["day"]["title"]
+        day_title = api_day["title"]
 
-        all_pages.trip_planner_page.view_trip_details(trip["name"])
+        all_pages.trip_planner_page.view_trip_details(api_trip["name"])
         details = all_pages.trip_details_page
         details.add_activity(day_name=day_title, **UI_ACTIVITY_DATA)
 
@@ -53,15 +48,14 @@ class TestAddDayAndActivity:
 @allure.feature("Trip day editing")
 class TestEditDay:
     def test_edit_day_created_via_api(
-        self, page: Page, api_day: dict, all_pages: AllPages
+        self, page: Page, api_trip: dict, api_day: dict, all_pages: AllPages
     ) -> None:
         page.reload(wait_until="domcontentloaded")
-        trip = api_day["trip"]
 
-        all_pages.trip_planner_page.view_trip_details(trip["name"])
+        all_pages.trip_planner_page.view_trip_details(api_trip["name"])
         details = all_pages.trip_details_page
         details.edit_day(
-            day_name=API_DAY_DATA["title"],
+            day_name=api_day["title"],
             date=UPDATED_DAY_DATA["date"],
             title=UPDATED_DAY_DATA["title"],
         )
@@ -79,16 +73,21 @@ class TestEditDay:
 @allure.feature("Activity editing")
 class TestEditActivity:
     def test_edit_activity_created_via_api(
-        self, page: Page, api_activity: dict, all_pages: AllPages
+        self,
+        page: Page,
+        api_trip: dict,
+        api_day: dict,
+        api_activity: dict,
+        all_pages: AllPages,
     ) -> None:
         page.reload(wait_until="domcontentloaded")
-        all_pages.trip_planner_page.view_trip_details(api_activity["trip"]["name"])
+        all_pages.trip_planner_page.view_trip_details(api_trip["name"])
         details = all_pages.trip_details_page
-        day_title = API_DAY_DATA["title"]
+        day_title = api_day["title"]
 
         details.edit_activity(
             day_name=day_title,
-            activity_name=API_ACTIVITY_DATA["name"],
+            activity_name=api_activity["name"],
             updated_name=UPDATED_ACTIVITY_DATA["name"],
             location=UPDATED_ACTIVITY_DATA["location"],
             description=UPDATED_ACTIVITY_DATA["description"],
@@ -105,20 +104,19 @@ class TestEditActivity:
         expect(card).to_contain_text(UPDATED_ACTIVITY_DATA["location"])
         expect(card).to_contain_text(UPDATED_ACTIVITY_DATA["description"])
         expect(
-            details.get_activity_card(day_title, API_ACTIVITY_DATA["name"])
+            details.get_activity_card(day_title, api_activity["name"])
         ).to_have_count(0)
 
 
 @allure.feature("Trip day deletion")
 class TestDeleteDay:
     def test_delete_day_created_via_api(
-        self, page: Page, api_day: dict, all_pages: AllPages
+        self, page: Page, api_trip: dict, api_day: dict, all_pages: AllPages
     ) -> None:
         page.reload(wait_until="domcontentloaded")
-        trip = api_day["trip"]
-        day_title = api_day["day"]["title"]
+        day_title = api_day["title"]
 
-        all_pages.trip_planner_page.view_trip_details(trip["name"])
+        all_pages.trip_planner_page.view_trip_details(api_trip["name"])
         details = all_pages.trip_details_page
         details.delete_day(day_title)
 
@@ -132,14 +130,18 @@ class TestDeleteDay:
 @allure.feature("Activity deletion")
 class TestDeleteActivity:
     def test_delete_activity_created_via_api(
-        self, page: Page, api_activity: dict, all_pages: AllPages
+        self,
+        page: Page,
+        api_trip: dict,
+        api_day: dict,
+        api_activity: dict,
+        all_pages: AllPages,
     ) -> None:
         page.reload(wait_until="domcontentloaded")
-        trip = api_activity["trip"]
-        day_title = api_activity["day"]["title"]
-        activity_name = api_activity["activity"]["name"]
+        day_title = api_day["title"]
+        activity_name = api_activity["name"]
 
-        all_pages.trip_planner_page.view_trip_details(trip["name"])
+        all_pages.trip_planner_page.view_trip_details(api_trip["name"])
         details = all_pages.trip_details_page
         details.delete_activity(day_title, activity_name)
 

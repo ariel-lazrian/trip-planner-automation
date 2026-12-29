@@ -1,0 +1,203 @@
+{
+  "role": "div",
+  "name": "Edit Expense",
+  "children": [
+    {
+      "role": "div",
+      "name": "Edit Expense",
+      "children": [
+        {
+          "role": "div",
+          "name": "Edit Expense",
+          "children": [
+            {
+              "role": "h3",
+              "name": "Edit Expense"
+            }
+          ],
+          "duplicateCount": 3
+        },
+        {
+          "role": "form",
+          "name": "Description *",
+          "children": [
+            {
+              "role": "div",
+              "name": "Description *",
+              "children": [
+                {
+                  "role": "label",
+                  "name": "Description *",
+                  "children": [
+                    {
+                      "role": "span",
+                      "name": "*",
+                      "duplicateCount": 5
+                    }
+                  ]
+                },
+                {
+                  "role": "input",
+                  "name": "e.g. Hotel stay in Hanoi"
+                }
+              ]
+            },
+            {
+              "role": "div",
+              "name": "Category *",
+              "children": [
+                {
+                  "role": "label",
+                  "name": "Category *",
+                  "children": [
+                    {
+                      "role": "span",
+                      "name": "*",
+                      "duplicateCount": 5
+                    }
+                  ]
+                },
+                {
+                  "role": "select",
+                  "name": "Accommodation",
+                  "children": [
+                    {
+                      "role": "option",
+                      "name": "Accommodation"
+                    },
+                    {
+                      "role": "option",
+                      "name": "Food"
+                    },
+                    {
+                      "role": "option",
+                      "name": "Transportation"
+                    },
+                    {
+                      "role": "option",
+                      "name": "Activities"
+                    },
+                    {
+                      "role": "option",
+                      "name": "Shopping"
+                    },
+                    {
+                      "role": "option",
+                      "name": "Other"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "role": "div",
+              "name": "Amount *",
+              "children": [
+                {
+                  "role": "label",
+                  "name": "Amount *",
+                  "children": [
+                    {
+                      "role": "span",
+                      "name": "*",
+                      "duplicateCount": 5
+                    }
+                  ]
+                },
+                {
+                  "role": "input",
+                  "name": "e.g. 150.00"
+                }
+              ]
+            },
+            {
+              "role": "div",
+              "name": "Currency (locked to trip currency) *",
+              "children": [
+                {
+                  "role": "label",
+                  "name": "Currency (locked to trip currency) *",
+                  "children": [
+                    {
+                      "role": "span",
+                      "name": "*",
+                      "duplicateCount": 5
+                    }
+                  ]
+                },
+                {
+                  "role": "select",
+                  "name": "USD",
+                  "disabled": true,
+                  "children": [
+                    {
+                      "role": "option",
+                      "name": "USD"
+                    },
+                    {
+                      "role": "option",
+                      "name": "EUR"
+                    },
+                    {
+                      "role": "option",
+                      "name": "GBP"
+                    },
+                    {
+                      "role": "option",
+                      "name": "ILS"
+                    },
+                    {
+                      "role": "option",
+                      "name": "VND"
+                    },
+                    {
+                      "role": "option",
+                      "name": "THB"
+                    },
+                    {
+                      "role": "option",
+                      "name": "JPY"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "role": "div",
+              "name": "Date *",
+              "children": [
+                {
+                  "role": "label",
+                  "name": "Date *",
+                  "children": [
+                    {
+                      "role": "span",
+                      "name": "*",
+                      "duplicateCount": 5
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "role": "div",
+          "name": "Cancel",
+          "children": [
+            {
+              "role": "button",
+              "name": "Cancel"
+            },
+            {
+              "role": "button",
+              "name": "Save Changes"
+            }
+          ]
+        }
+      ],
+      "duplicateCount": 3
+    }
+  ],
+  "duplicateCount": 3
+}

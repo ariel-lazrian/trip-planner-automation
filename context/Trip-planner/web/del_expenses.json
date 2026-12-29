@@ -1,0 +1,49 @@
+{
+  "role": "div",
+  "name": "Delete Expense",
+  "children": [
+    {
+      "role": "div",
+      "name": "Delete Expense",
+      "children": [
+        {
+          "role": "div",
+          "name": "Delete Expense",
+          "children": [
+            {
+              "role": "h3",
+              "name": "Delete Expense"
+            }
+          ],
+          "duplicateCount": 3
+        },
+        {
+          "role": "div",
+          "name": "Are you sure you want to delete this expense? This cannot be undone.",
+          "children": [
+            {
+              "role": "p",
+              "name": "Are you sure you want to delete this expense? This cannot be undone."
+            }
+          ]
+        },
+        {
+          "role": "div",
+          "name": "Cancel",
+          "children": [
+            {
+              "role": "button",
+              "name": "Cancel"
+            },
+            {
+              "role": "button",
+              "name": "Delete Expense"
+            }
+          ]
+        }
+      ],
+      "duplicateCount": 3
+    }
+  ],
+  "duplicateCount": 3
+}
