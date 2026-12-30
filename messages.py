@@ -54,6 +54,36 @@ BUDGET_SUCCESS_MESSAGES = {
 }
 
 
+class ExpenseErrorKey(StrEnum):
+    DESCRIPTION_REQUIRED = "description_required"
+    AMOUNT_REQUIRED = "amount_required"
+    AMOUNT_GREATER_THAN_ZERO = "amount_greater_than_zero"
+    DATE_REQUIRED = "date_required"
+    EXPENSE_DATE_BEFORE_TRIP_START = "expense_date_before_trip_start"
+    EXPENSE_DATE_AFTER_TRIP_END = "expense_date_after_trip_end"
+
+
+EXPENSE_ERROR_MESSAGES = {
+    ExpenseErrorKey.DESCRIPTION_REQUIRED: "Description is required",
+    ExpenseErrorKey.AMOUNT_REQUIRED: "Amount is required",
+    ExpenseErrorKey.AMOUNT_GREATER_THAN_ZERO: "Amount must be greater than 0",
+    ExpenseErrorKey.DATE_REQUIRED: "Date is required",
+    ExpenseErrorKey.EXPENSE_DATE_BEFORE_TRIP_START: "Expense date must be on or after trip start ({trip_start})",
+    ExpenseErrorKey.EXPENSE_DATE_AFTER_TRIP_END: "Expense date must be on or before trip end ({trip_end})",
+}
+
+
+class BudgetErrorKey(StrEnum):
+    AMOUNT_REQUIRED = "budget_amount_required"
+    AMOUNT_NEGATIVE = "budget_amount_negative"
+
+
+BUDGET_ERROR_MESSAGES = {
+    BudgetErrorKey.AMOUNT_REQUIRED: "Budget Amount is required",
+    BudgetErrorKey.AMOUNT_NEGATIVE: "Budget must be a number >= 0",
+}
+
+
 class CommonErrorKey(StrEnum):
     SAVE_FAILED = "save_failed"
 

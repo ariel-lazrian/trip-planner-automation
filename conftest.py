@@ -14,7 +14,7 @@ from pages.trip_details_page import TripDetailsPage
 from pages.login import LoginPage
 from pages.trip_planner_page import TripPlannerPage
 from test_data.activity import API_ACTIVITY_DATA
-from test_data.expense import API_EXPENSE_DATA
+from test_data.expense import API_BUDGET_DATA, API_EXPENSE_DATA
 from test_data.trip_creation import VALID_TRIP_CREATION_DATA
 from test_data.trip_day import API_DAY_DATA
 
@@ -199,6 +199,24 @@ def budget_section(page: Page) -> BudgetSection:
 @pytest.fixture
 def expenses_section(page: Page) -> ExpensesSection:
     return ExpensesSection(page)
+
+
+@pytest.fixture
+def api_budget(
+    page: Page,
+    api_headers: dict[str, str],
+    api_trip: dict[str, Any],
+) -> dict[str, Any]:
+    """Set the budget of the trip. Every trip already has one, so it is updated."""
+    response = page.context.request.put(
+        f"{BASE_URL}/api/trips/{api_trip['id']}/budget",
+        data=API_BUDGET_DATA,
+        headers=api_headers,
+    )
+    assert response.status == 200, (
+        f"API budget update failed with {response.status}: {response.text()}"
+    )
+    return response.json()
 
 
 @pytest.fixture

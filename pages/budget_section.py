@@ -1,4 +1,4 @@
-from playwright.sync_api import Page
+from playwright.sync_api import Locator, Page
 
 from pages.base_page import BasePage
 from pages.form_modal import FormModal
@@ -22,6 +22,9 @@ class BudgetSection(BasePage):
         self.form = FormModal(page)
         self.budget_field = self.form.form_modal.locator("#modal-field-budget")
         self.currency_field = self.form.form_modal.locator("#modal-field-currency")
+
+    def get_budget_error(self, message: str) -> Locator:
+        return self.form.form_modal.get_by_text(message, exact=True)
 
     def edit_budget(self, amount: str, currency: str | None = None) -> None:
         """Set the trip budget. The currency stays as it is unless one is given."""

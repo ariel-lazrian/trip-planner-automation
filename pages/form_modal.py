@@ -4,7 +4,7 @@ from pages.base_page import BasePage
 
 
 class FormModal(BasePage):
-    """Shared popup form used by the budget and expenses sections."""
+    """Shared popup form used for days, activities, the budget and expenses."""
 
     def __init__(self, page: Page):
         super().__init__(page)

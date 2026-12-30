@@ -1,6 +1,7 @@
 from playwright.sync_api import Locator, Page
 
 from pages.base_page import BasePage
+from pages.form_modal import FormModal
 from pages.trip_form import TripForm
 
 # make this page like the page in the trip_planner
@@ -12,7 +13,6 @@ class TripDetailsPage(BasePage):
 
     def __init__(self, page: Page):
         super().__init__(page)
-        self.form_dialog = page.locator("#form-modal")
         self.confirmation_dialog = page.locator("#confirm-modal")
         self.trip_details_content = page.locator("#trip-details-content")
         self.trip_heading_locator = self.trip_details_content.get_by_role(
@@ -35,25 +35,19 @@ class TripDetailsPage(BasePage):
         self.delete_day_button_selector = '[data-testid="delete-day-btn"]'
         self.edit_activity_button_selector = '[data-testid="edit-activity-btn"]'
         self.delete_activity_button_selector = '[data-testid="delete-activity-btn"]'
-        self.date_field = self.form_dialog.locator("#modal-field-date")
-        self.day_title_field = self.form_dialog.locator("#modal-field-title")
-        self.activity_name_field = self.form_dialog.locator("#modal-field-name")
-        self.activity_location_field = self.form_dialog.locator("#modal-field-location")
-        self.activity_description_field = self.form_dialog.locator(
+
+        # add and edit dialog of days and activities
+        self.form = FormModal(page)
+        self.date_field = self.form.form_modal.locator("#modal-field-date")
+        self.day_title_field = self.form.form_modal.locator("#modal-field-title")
+        self.activity_name_field = self.form.form_modal.locator("#modal-field-name")
+        self.activity_location_field = self.form.form_modal.locator(
+            "#modal-field-location"
+        )
+        self.activity_description_field = self.form.form_modal.locator(
             "#modal-field-description"
         )
-        self.add_day_submit_button = self.form_dialog.get_by_role(
-            "button", name="Add Day", exact=True
-        )
-        self.add_activity_submit_button = self.form_dialog.get_by_role(
-            "button", name="Add Activity", exact=True
-        )
-        self.save_changes_button = self.form_dialog.get_by_role(
-            "button", name="Save Changes", exact=True
-        )
-        self.form_cancel_button = self.form_dialog.get_by_role(
-            "button", name="Cancel", exact=True
-        )
+
         self.confirmation_cancel_button = self.confirmation_dialog.get_by_role(
             "button", name="Cancel", exact=True
         )
@@ -116,12 +110,12 @@ class TripDetailsPage(BasePage):
     def add_day(self, date: str, title: str) -> None:
         self.click(self.add_day_button)
         self.fill_day_form(date, title)
-        self.click(self.add_day_submit_button)
+        self.click(self.form.submit_button)
 
     def edit_day(self, day_name: str, date: str, title: str) -> None:
         self.click(self.get_day_card(day_name).locator(self.edit_day_button_selector))
         self.fill_day_form(date, title)
-        self.click(self.save_changes_button)
+        self.click(self.form.submit_button)
 
     def delete_day(self, day_name: str) -> None:
         self.click(self.get_day_card(day_name).locator(self.delete_day_button_selector))
@@ -138,7 +132,7 @@ class TripDetailsPage(BasePage):
             self.get_day_card(day_name).locator(self.add_activity_button_selector)
         )
         self.fill_activity_form(name, location, description)
-        self.click(self.add_activity_submit_button)
+        self.click(self.form.submit_button)
 
     def edit_activity(
         self,
@@ -154,7 +148,7 @@ class TripDetailsPage(BasePage):
             )
         )
         self.fill_activity_form(updated_name, location, description)
-        self.click(self.save_changes_button)
+        self.click(self.form.submit_button)
 
     def delete_activity(self, day_name: str, activity_name: str) -> None:
         self.click(

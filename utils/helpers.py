@@ -1,4 +1,5 @@
 from datetime import date, datetime
+from messages import EXPENSE_ERROR_MESSAGES
 
 
 
@@ -6,6 +7,14 @@ def format_date(iso_date: str) -> str:
     """'2027-06-15' -> 'Jun 15, 2027' (the date text shown on cards)."""
     d = date.fromisoformat(iso_date)
     return f"{d.strftime('%b')} {d.day}, {d.year}"
+
+
+def format_expense_error(error_key: str, trip: dict) -> str:
+    template = EXPENSE_ERROR_MESSAGES[error_key]
+    return template.format(
+        trip_start=format_date(trip["start_date"]),
+        trip_end=format_date(trip["end_date"]),
+    )
 
 
 def format_date_range(start_date: str, end_date: str) -> str:
