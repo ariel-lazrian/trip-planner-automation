@@ -31,6 +31,14 @@ UI_EXPENSE_DATA: ExpenseData = {
     "date": "2027-06-11",
 }
 
+UI_EXPENSE_CASES: list[ExpenseData] = [
+    UI_EXPENSE_DATA,
+    {
+        **UI_EXPENSE_DATA,
+        "description": "A",
+    },
+]
+
 # always 500 more than the budget from API_BUDGET_DATA
 OVER_BUDGET_EXPENSE_DATA: ExpenseData = {
     **UI_EXPENSE_DATA,
@@ -56,7 +64,8 @@ CURRENCY_SYMBOLS = {
     "EUR": "€",
 }
 
-# each case makes one field of the valid data invalid
+# each case makes one field of the valid data invalid.
+# "date_from_trip" is (trip field, days to add): the test sets the date from its own trip
 NEGATIVE_EXPENSE_CASES: list[dict] = [
     {
         "error_message_key": ExpenseErrorKey.DESCRIPTION_REQUIRED,
@@ -76,13 +85,15 @@ NEGATIVE_EXPENSE_CASES: list[dict] = [
     },
     {
         "error_message_key": ExpenseErrorKey.EXPENSE_DATE_BEFORE_TRIP_START,
-        # one day before the trip in VALID_TRIP_CREATION_DATA starts
-        "expense_data": {**UI_EXPENSE_DATA, "date": "2027-06-09"},
+        # one day before the trip starts, it works the same as the other  data, only that it moves to the next line
+        "expense_data": UI_EXPENSE_DATA,
+        "date_from_trip": ("start_date", -1),
     },
     {
         "error_message_key": ExpenseErrorKey.EXPENSE_DATE_AFTER_TRIP_END,
-        # one day after the trip in VALID_TRIP_CREATION_DATA ends
-        "expense_data": {**UI_EXPENSE_DATA, "date": "2027-06-16"},
+        # one day after the trip ends
+        "expense_data": UI_EXPENSE_DATA,
+        "date_from_trip": ("end_date", 1),
     },
 ]
 
@@ -96,6 +107,12 @@ UPDATED_EXPENSE_DATA: ExpenseData = {
 BUDGET_DATA = {
     "new_amount": "1000",
     "cancelled_amount": "5",
+}
+
+BUDGET_AFTER_EXPENSE_DATA = {
+    "amount": "2000",
+    "displayed_amount": "2,000",
+    "currency": "EUR",
 }
 
 BUDGET_EDIT_CASES = [

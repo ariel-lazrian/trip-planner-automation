@@ -1,0 +1,225 @@
+{
+  "role": "div",
+  "name": "Travel Journal",
+  "children": [
+    {
+      "role": "div",
+      "name": "Travel Journal",
+      "children": [
+        {
+          "role": "div",
+          "name": "Travel Journal",
+          "children": [
+            {
+              "role": "div",
+              "name": "Travel Journal",
+              "children": [
+                {
+                  "role": "h3",
+                  "name": "Travel Journal"
+                },
+                {
+                  "role": "p",
+                  "name": "3 entries"
+                }
+              ],
+              "duplicateCount": 4
+            }
+          ],
+          "duplicateCount": 4
+        },
+        {
+          "role": "button",
+          "name": "Add Entry"
+        }
+      ],
+      "duplicateCount": 4
+    },
+    {
+      "role": "div",
+      "name": "May 7, 2027",
+      "children": [
+        {
+          "role": "div",
+          "name": "May 7, 2027",
+          "children": [
+            {
+              "role": "div",
+              "name": "May 7, 2027",
+              "children": [
+                {
+                  "role": "div",
+                  "name": "May 7, 2027",
+                  "children": [
+                    {
+                      "role": "div",
+                      "name": "May 7, 2027",
+                      "children": [
+                        {
+                          "role": "div",
+                          "name": "May 7, 2027",
+                          "children": [
+                            {
+                              "role": "div",
+                              "name": "May 7, 2027",
+                              "duplicateCount": 7
+                            },
+                            {
+                              "role": "h4",
+                              "name": "Chianti Wine Tasting"
+                            }
+                          ],
+                          "duplicateCount": 7
+                        },
+                        {
+                          "role": "p",
+                          "name": "Took the Chianti wine tour bus today — best decision of the entire trip so far. We visited Castello di Verrazzano, a 13th-century castle estate with underground cellars. The vertical tasting of three ..."
+                        }
+                      ],
+                      "duplicateCount": 7
+                    },
+                    {
+                      "role": "div",
+                      "children": [
+                        {
+                          "role": "button",
+                          "name": "Edit entry",
+                          "duplicateCount": 3
+                        },
+                        {
+                          "role": "button",
+                          "name": "Delete entry",
+                          "duplicateCount": 3
+                        }
+                      ],
+                      "duplicateCount": 3
+                    }
+                  ],
+                  "duplicateCount": 7
+                }
+              ],
+              "duplicateCount": 7
+            },
+            {
+              "role": "div",
+              "name": "May 3, 2027",
+              "children": [
+                {
+                  "role": "div",
+                  "name": "May 3, 2027",
+                  "children": [
+                    {
+                      "role": "div",
+                      "name": "May 3, 2027",
+                      "children": [
+                        {
+                          "role": "div",
+                          "name": "May 3, 2027",
+                          "children": [
+                            {
+                              "role": "div",
+                              "name": "May 3, 2027",
+                              "duplicateCount": 5
+                            },
+                            {
+                              "role": "h4",
+                              "name": "Rome — Colosseum Underground"
+                            }
+                          ],
+                          "duplicateCount": 5
+                        },
+                        {
+                          "role": "p",
+                          "name": "Flew from Orly to Fiumicino this morning on a budget Ryanair flight. Backpack barely fit under the seat. The Leonardo Express took us straight to Termini station, then a short walk to the YellowSquare..."
+                        }
+                      ],
+                      "duplicateCount": 5
+                    },
+                    {
+                      "role": "div",
+                      "children": [
+                        {
+                          "role": "button",
+                          "name": "Edit entry",
+                          "duplicateCount": 3
+                        },
+                        {
+                          "role": "button",
+                          "name": "Delete entry",
+                          "duplicateCount": 3
+                        }
+                      ],
+                      "duplicateCount": 3
+                    }
+                  ],
+                  "duplicateCount": 5
+                }
+              ],
+              "duplicateCount": 5
+            },
+            {
+              "role": "div",
+              "name": "May 1, 2027",
+              "children": [
+                {
+                  "role": "div",
+                  "name": "May 1, 2027",
+                  "children": [
+                    {
+                      "role": "div",
+                      "name": "May 1, 2027",
+                      "children": [
+                        {
+                          "role": "div",
+                          "name": "May 1, 2027",
+                          "children": [
+                            {
+                              "role": "div",
+                              "name": "May 1, 2027",
+                              "duplicateCount": 5
+                            },
+                            {
+                              "role": "h4",
+                              "name": "First Night in Paris"
+                            }
+                          ],
+                          "duplicateCount": 5
+                        },
+                        {
+                          "role": "p",
+                          "name": "Arrived in Paris this morning on the Air France flight. The RER B train into the city was packed, but we finally made it to the hostel around midday. Dropped our backpacks and headed straight to the E..."
+                        }
+                      ],
+                      "duplicateCount": 5
+                    },
+                    {
+                      "role": "div",
+                      "children": [
+                        {
+                          "role": "button",
+                          "name": "Edit entry",
+                          "duplicateCount": 3
+                        },
+                        {
+                          "role": "button",
+                          "name": "Delete entry",
+                          "duplicateCount": 3
+                        }
+                      ],
+                      "duplicateCount": 3
+                    }
+                  ],
+                  "duplicateCount": 5
+                }
+              ],
+              "duplicateCount": 5
+            }
+          ],
+          "duplicateCount": 7
+        }
+      ],
+      "duplicateCount": 7
+    }
+  ],
+  "duplicateCount": 4
+}

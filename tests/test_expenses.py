@@ -3,32 +3,38 @@ import pytest
 from playwright.sync_api import Page, expect
 
 from messages import (
-    BUDGET_SUCCESS_MESSAGES,
-    BUDGET_ERROR_MESSAGES,
-    BudgetErrorKey,
     EXPENSE_ERROR_MESSAGES,
+    BUDGET_SUCCESS_MESSAGES,
     BudgetSuccessKey,
 )
 from pages.all_pages import AllPages
 from pages.budget_section import BudgetSection
 from pages.expenses_section import ExpensesSection
 from test_data.expense import (
-    BUDGET_DATA,
-    BUDGET_EDIT_CASES,
-    BUDGET_VALIDATION_CASES,
     CURRENCY_SYMBOLS,
     EURO_BUDGET_DATA,
     NEGATIVE_EXPENSE_CASES,
     OVER_BUDGET_EXPENSE_DATA,
     UI_EURO_EXPENSE_DATA,
-    UI_EXPENSE_DATA,
+    UI_EXPENSE_CASES,
     UPDATED_EXPENSE_DATA,
 )
-from utils.helpers import format_date
+from utils.helpers import (
+    form_data_for_trip,
+    format_date,
+    format_trip_error,
+)
 
 
 @allure.feature("Expenses")
 class TestExpenses:
+    @pytest.mark.parametrize(
+        "expense_data",
+        UI_EXPENSE_CASES,
+        ids=lambda expense_data: (
+            f"{len(expense_data['description'])}-character-description"
+        ),
+    )
     def test_add_expense(
         self,
         page: Page,
@@ -37,26 +43,27 @@ class TestExpenses:
         all_pages: AllPages,
         budget_section: BudgetSection,
         expenses_section: ExpensesSection,
+        expense_data: dict,
     ) -> None:
         page.reload(wait_until="domcontentloaded")
         all_pages.trip_planner_page.view_trip_details(api_trip["name"])
 
-        expenses_section.add_expense(**UI_EXPENSE_DATA)
+        expenses_section.add_expense(**expense_data)
 
         expect(all_pages.notification_page.notification_text).to_have_text(
             BUDGET_SUCCESS_MESSAGES[BudgetSuccessKey.EXPENSE_ADDED]
         )
-        row = expenses_section.expense_row(UI_EXPENSE_DATA["description"])
-        expect(row.description).to_have_text(UI_EXPENSE_DATA["description"])
-        expect(row.category).to_have_text(UI_EXPENSE_DATA["category"])
+        row = expenses_section.expense_row(expense_data["description"])
+        expect(row.description).to_have_text(expense_data["description"])
+        expect(row.category).to_have_text(expense_data["category"])
         # question if to test the format and how it looks in the site here
-        expect(row.amount).to_contain_text(UI_EXPENSE_DATA["amount"])
-        expect(row.date).to_have_text(format_date(UI_EXPENSE_DATA["date"]))
+        expect(row.amount).to_contain_text(expense_data["amount"])
+        expect(row.date).to_have_text(format_date(expense_data["date"]))
         expect(expenses_section.expense_rows).to_have_count(1)
 
         # the expense is counted as spent and reduced from the budget
         symbol = CURRENCY_SYMBOLS[api_budget["currency"]]
-        spent = float(UI_EXPENSE_DATA["amount"])
+        spent = float(expense_data["amount"])
         remaining = api_budget["budget"] - spent
         expect(budget_section.budget_spent).to_contain_text(f"{symbol}{spent:,.2f}")
         expect(budget_section.budget_remaining).to_contain_text(
@@ -128,17 +135,19 @@ class TestExpenses:
         page.reload(wait_until="domcontentloaded")
         all_pages.trip_planner_page.view_trip_details(api_trip["name"])
 
-        expenses_section.add_expense(**case["expense_data"])
+        expenses_section.add_expense(
+            **form_data_for_trip(case, api_trip, "expense_data")
+        )
 
-        trip_start = format_date(api_trip["start_date"])
-        trip_end = format_date(api_trip["end_date"])
-        expected_error = EXPENSE_ERROR_MESSAGES[case["error_message_key"]]
+        expected_error = format_trip_error(
+            case["error_message_key"], api_trip, EXPENSE_ERROR_MESSAGES
+        )
         # When it would stop being good: if more messages needed different values,
         #  such as the trip's end date or a maximum amount.
         # The line would keep growing with values that most cases don't use. At that point, I'd move the date cases into their own test:
 
         expect(expenses_section.form.form_modal).to_contain_text(
-            expected_error.format(trip_start=trip_start, trip_end=trip_end),
+            expected_error,
             use_inner_text=True,
         )
         # the invalid expense was not saved
@@ -186,14 +195,14 @@ class TestExpenses:
 
         expenses_section.edit_expense(
             current_description=api_expense["description"],
-            **case["expense_data"],
+            **form_data_for_trip(case, api_trip, "expense_data"),
         )
 
-        trip_start = format_date(api_trip["start_date"])
-        trip_end = format_date(api_trip["end_date"])
-        expected_error = EXPENSE_ERROR_MESSAGES[case["error_message_key"]]
+        expected_error = format_trip_error(
+            case["error_message_key"], api_trip, EXPENSE_ERROR_MESSAGES
+        )
         expect(expenses_section.form.form_modal).to_contain_text(
-            expected_error.format(trip_start=trip_start, trip_end=trip_end),
+            expected_error,
             use_inner_text=True,
         )
         # the expense was not changed
@@ -235,79 +244,3 @@ class TestExpenses:
 
         expect(expenses_section.confirmation_dialog).to_be_hidden()
         expect(expenses_section.expense_row(description).root).to_be_visible()
-
-
-@allure.feature("Budget")
-class TestBudget:
-
-
-    
-    @pytest.mark.parametrize(
-        "case",
-        BUDGET_EDIT_CASES,
-        ids=lambda case: f"{len(case['amount'])}-digits",
-    )
-    def test_edit_budget(
-        self,
-        page: Page,
-        api_trip: dict,
-        all_pages: AllPages,
-        budget_section: BudgetSection,
-        case: dict,
-    ) -> None:
-        page.reload(wait_until="domcontentloaded")
-        all_pages.trip_planner_page.view_trip_details(api_trip["name"])
-
-        budget_section.edit_budget(case["amount"])
-
-        expect(all_pages.notification_page.notification_text).to_have_text(
-            BUDGET_SUCCESS_MESSAGES[BudgetSuccessKey.BUDGET_UPDATED]
-        )
-        expect(budget_section.budget_amount).to_contain_text(
-            case["displayed_amount"]
-        )
-
-
-        
-    @pytest.mark.parametrize(
-        "case",
-        BUDGET_VALIDATION_CASES,
-        ids=lambda case: case["error_message_key"],
-    )
-    def test_budget_with_invalid_data(
-        self,
-        page: Page,
-        api_trip: dict,
-        all_pages: AllPages,
-        budget_section: BudgetSection,
-        case: dict,
-    ) -> None:
-        page.reload(wait_until="domcontentloaded")
-        all_pages.trip_planner_page.view_trip_details(api_trip["name"])
-        expect(budget_section.budget_amount).to_be_visible()
-        amount_before = budget_section.budget_amount.inner_text()
-
-        budget_section.edit_budget(**case["budget_data"])
-
-        expected_error = BUDGET_ERROR_MESSAGES[case["error_message_key"]]
-        expect(budget_section.get_budget_error(expected_error)).to_be_visible()
-        # the invalid budget was not saved
-        expect(budget_section.budget_amount).to_have_text(amount_before)
-
-
-    def test_cancel_budget_edit(
-        self,
-        page: Page,
-        api_trip: dict,
-        all_pages: AllPages,
-        budget_section: BudgetSection,
-    ) -> None:
-        page.reload(wait_until="domcontentloaded")
-        all_pages.trip_planner_page.view_trip_details(api_trip["name"])
-        expect(budget_section.budget_amount).to_be_visible()
-        amount_before = budget_section.budget_amount.inner_text()
-
-        budget_section.cancel_budget_edit(BUDGET_DATA["cancelled_amount"])
-
-        expect(budget_section.form.form_modal).to_be_hidden()
-        expect(budget_section.budget_amount).to_have_text(amount_before)

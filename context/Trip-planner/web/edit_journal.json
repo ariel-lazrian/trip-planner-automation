@@ -1,0 +1,104 @@
+{
+  "role": "div",
+  "name": "Edit Journal Entry",
+  "children": [
+    {
+      "role": "div",
+      "name": "Edit Journal Entry",
+      "children": [
+        {
+          "role": "div",
+          "name": "Edit Journal Entry",
+          "children": [
+            {
+              "role": "h3",
+              "name": "Edit Journal Entry"
+            }
+          ],
+          "duplicateCount": 3
+        },
+        {
+          "role": "form",
+          "name": "Title *",
+          "children": [
+            {
+              "role": "div",
+              "name": "Title *",
+              "children": [
+                {
+                  "role": "label",
+                  "name": "Title *",
+                  "children": [
+                    {
+                      "role": "span",
+                      "name": "*",
+                      "duplicateCount": 3
+                    }
+                  ]
+                },
+                {
+                  "role": "input",
+                  "name": "e.g. Arrival in Paris"
+                }
+              ]
+            },
+            {
+              "role": "div",
+              "name": "Date *",
+              "children": [
+                {
+                  "role": "label",
+                  "name": "Date *",
+                  "children": [
+                    {
+                      "role": "span",
+                      "name": "*",
+                      "duplicateCount": 3
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "role": "div",
+              "name": "Content *",
+              "children": [
+                {
+                  "role": "label",
+                  "name": "Content *",
+                  "children": [
+                    {
+                      "role": "span",
+                      "name": "*",
+                      "duplicateCount": 3
+                    }
+                  ]
+                },
+                {
+                  "role": "textarea",
+                  "name": "Write about your day..."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "role": "div",
+          "name": "Cancel",
+          "children": [
+            {
+              "role": "button",
+              "name": "Cancel"
+            },
+            {
+              "role": "button",
+              "name": "Save Changes"
+            }
+          ]
+        }
+      ],
+      "duplicateCount": 3
+    }
+  ],
+  "duplicateCount": 3
+}

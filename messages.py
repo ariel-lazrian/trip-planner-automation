@@ -3,7 +3,8 @@
 from enum import StrEnum
 
 # each key is defined once in its enum; the dict maps it to the app's text
-
+#ask about if every key and message should be and
+#  ask about the place for every button or image or anything ui if it should have different file 
 
 class DataSuccessKey(StrEnum):
     DATA_RESET = "data_reset"
@@ -24,6 +25,9 @@ class TripSuccessKey(StrEnum):
     ACTIVITY_ADDED = "activity_added"
     ACTIVITY_UPDATED = "activity_updated"
     ACTIVITY_DELETED = "activity_deleted"
+    JOURNAL_ADDED = "journal_added"
+    JOURNAL_UPDATED = "journal_updated"
+    JOURNAL_DELETED = "journal_deleted"
 
 
 TRIP_SUCCESS_MESSAGES = {
@@ -36,6 +40,9 @@ TRIP_SUCCESS_MESSAGES = {
     TripSuccessKey.ACTIVITY_ADDED: "Activity added successfully",
     TripSuccessKey.ACTIVITY_UPDATED: "Activity updated successfully",
     TripSuccessKey.ACTIVITY_DELETED: "Activity deleted successfully",
+    TripSuccessKey.JOURNAL_ADDED: "Journal entry added successfully",
+    TripSuccessKey.JOURNAL_UPDATED: "Journal entry updated successfully",
+    TripSuccessKey.JOURNAL_DELETED: "Journal entry deleted successfully",
 }
 
 
@@ -70,6 +77,23 @@ EXPENSE_ERROR_MESSAGES = {
     ExpenseErrorKey.DATE_REQUIRED: "Date is required",
     ExpenseErrorKey.EXPENSE_DATE_BEFORE_TRIP_START: "Expense date must be on or after trip start ({trip_start})",
     ExpenseErrorKey.EXPENSE_DATE_AFTER_TRIP_END: "Expense date must be on or before trip end ({trip_end})",
+}
+
+
+class JournalErrorKey(StrEnum):
+    TITLE_REQUIRED = "title_required"
+    DATE_REQUIRED = "date_required"
+    CONTENT_REQUIRED = "content_required"
+    DATE_BEFORE_TRIP_START = "date_before_trip_start"
+    DATE_AFTER_TRIP_END = "date_after_trip_end"
+
+
+JOURNAL_ERROR_MESSAGES = {
+    JournalErrorKey.TITLE_REQUIRED: "Title is required",
+    JournalErrorKey.DATE_REQUIRED: "Date is required",
+    JournalErrorKey.CONTENT_REQUIRED: "Content is required",
+    JournalErrorKey.DATE_BEFORE_TRIP_START: "Journal entry date must be on or after trip start ({trip_start})",
+    JournalErrorKey.DATE_AFTER_TRIP_END: "Journal entry date must be on or before trip end ({trip_end})",
 }
 
 

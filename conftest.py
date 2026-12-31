@@ -6,10 +6,12 @@ from uuid import uuid4
 import pytest
 from playwright.sync_api import APIRequestContext, BrowserContext, Page, Playwright
 
+from config import BASE_URL
 from pages.all_pages import AllPages
 from pages.budget_section import BudgetSection
 from pages.create_account import CreateAccountPage
 from pages.expenses_section import ExpensesSection
+from pages.journal_page import JournalPage
 from pages.trip_details_page import TripDetailsPage
 from pages.login import LoginPage
 from pages.trip_planner_page import TripPlannerPage
@@ -18,7 +20,7 @@ from test_data.expense import API_BUDGET_DATA, API_EXPENSE_DATA
 from test_data.trip_creation import VALID_TRIP_CREATION_DATA
 from test_data.trip_day import API_DAY_DATA
 
-BASE_URL = "http://localhost:8000"
+
 
 
 def register_user(api: APIRequestContext) -> dict[str, str]:
@@ -199,6 +201,34 @@ def budget_section(page: Page) -> BudgetSection:
 @pytest.fixture
 def expenses_section(page: Page) -> ExpensesSection:
     return ExpensesSection(page)
+
+
+@pytest.fixture
+def journal_page(page: Page) -> JournalPage:
+    return JournalPage(page)
+
+
+@pytest.fixture
+def api_journal(
+    page: Page,
+    api_headers: dict[str, str],
+    api_trip: dict[str, Any],
+) -> dict[str, Any]:
+    journal_data = {
+        "title": "Journal from API",
+        "date": "2027-06-11",
+        "content": "Journal entry created through the API. "
+        + "More travel details from this journal. " * 10,
+    }
+    response = page.context.request.post(
+        f"{BASE_URL}/api/trips/{api_trip['id']}/journal",
+        data=journal_data,
+        headers=api_headers,
+    )
+    assert response.status == 201, (
+        f"API journal creation failed with {response.status}: {response.text()}"
+    )
+    return response.json()
 
 
 @pytest.fixture
